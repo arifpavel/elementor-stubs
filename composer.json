@@ -7,7 +7,7 @@
         "static analysis"
     ],
     "require-dev": {
-        "php": "^7.1",
+        "php": "^8.4",
         "ext-gettext": "*",
         "giacocorsiglia/stubs-generator": "^0.5.0"
     },
@@ -18,5 +18,10 @@
             "email": "pavelpatiya@gmail.com"
         }
     ],
-    "minimum-stability": "stable"
+    "minimum-stability": "stable",
+    "config": {
+        "allow-plugins": {
+            "johnpbloch/wordpress-core-installer": true
+        }
+    }
 }
