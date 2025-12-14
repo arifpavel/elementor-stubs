@@ -24,6 +24,7 @@ namespace Elementor {
          * Elementor feed option key.
          */
         const FEED_OPTION_KEY = 'elementor_remote_info_feed_data';
+        const TRANSIENT_KEY_PREFIX = 'elementor_remote_info_api_data_';
         /**
          * API info URL.
          *
@@ -32,35 +33,10 @@ namespace Elementor {
          * @access public
          * @static
          *
-         * @var string API info URL.
+         * @var string API info URL. (v2 excludes the Library info)
          */
-        public static $api_info_url = 'https://my.elementor.com/api/v1/info/';
-        /**
-         * API feedback URL.
-         *
-         * Holds the URL of the feedback API.
-         *
-         * @access private
-         * @static
-         *
-         * @var string API feedback URL.
-         */
-        private static $api_feedback_url = 'https://my.elementor.com/api/v1/feedback/';
-        /**
-         * Get info data.
-         *
-         * This function notifies the user of upgrade notices, new templates and contributors.
-         *
-         * @since 2.0.0
-         * @access private
-         * @static
-         *
-         * @param bool $force_update Optional. Whether to force the data retrieval or
-         *                                     not. Default is false.
-         *
-         * @return array|false Info data, or false.
-         */
-        private static function get_info_data($force_update = false)
+        public static $api_info_url = 'https://my.elementor.com/api/v2/info/';
+        public static function get_site_key()
         {
         }
         /**
@@ -98,9 +74,9 @@ namespace Elementor {
          * @param bool $force_update Optional. Whether to force the data update or
          *                                     not. Default is false.
          *
-         * @return array The templates data.
+         * @return array The templates' data.
          */
-        public static function get_library_data($force_update = false)
+        public static function get_library_data(bool $force_update = false): array
         {
         }
         /**
@@ -118,6 +94,12 @@ namespace Elementor {
          * @return array Feed data.
          */
         public static function get_feed_data($force_update = false)
+        {
+        }
+        public static function get_deactivation_data()
+        {
+        }
+        public static function get_uninstalled_data()
         {
         }
         /**
@@ -189,42 +171,6 @@ namespace Elementor {
     class Autoloader
     {
         /**
-         * Classes map.
-         *
-         * Maps Elementor classes to file names.
-         *
-         * @since 1.6.0
-         * @access private
-         * @static
-         *
-         * @var array Classes used by elementor.
-         */
-        private static $classes_map;
-        /**
-         * Classes aliases.
-         *
-         * Maps Elementor classes to aliases.
-         *
-         * @since 1.6.0
-         * @access private
-         * @static
-         *
-         * @var array Classes aliases.
-         */
-        private static $classes_aliases;
-        /**
-         * Default path for autoloader.
-         *
-         * @var string
-         */
-        private static $default_path;
-        /**
-         * Default namespace for autoloader.
-         *
-         * @var string
-         */
-        private static $default_namespace;
-        /**
          * Run autoloader.
          *
          * Register a function as `__autoload()` implementation.
@@ -256,53 +202,6 @@ namespace Elementor {
         public static function get_classes_map()
         {
         }
-        private static function init_classes_map()
-        {
-        }
-        /**
-         * Normalize Class Name
-         *
-         * Used to convert control names to class names.
-         *
-         * @param $string
-         * @param string $delimiter
-         *
-         * @return mixed
-         */
-        private static function normalize_class_name($string, $delimiter = ' ')
-        {
-        }
-        private static function init_classes_aliases()
-        {
-        }
-        /**
-         * Load class.
-         *
-         * For a given class name, require the class file.
-         *
-         * @since 1.6.0
-         * @access private
-         * @static
-         *
-         * @param string $relative_class_name Class name.
-         */
-        private static function load_class($relative_class_name)
-        {
-        }
-        /**
-         * Autoload.
-         *
-         * For a given class, check if it exist and load it.
-         *
-         * @since 1.6.0
-         * @access private
-         * @static
-         *
-         * @param string $class Class name.
-         */
-        private static function autoload($class)
-        {
-        }
     }
     /**
      * Elementor controls stack.
@@ -317,106 +216,22 @@ namespace Elementor {
     {
         /**
          * Responsive 'desktop' device name.
+         *
+         * @deprecated 3.4.0
          */
         const RESPONSIVE_DESKTOP = 'desktop';
         /**
          * Responsive 'tablet' device name.
+         *
+         * @deprecated 3.4.0
          */
         const RESPONSIVE_TABLET = 'tablet';
         /**
          * Responsive 'mobile' device name.
+         *
+         * @deprecated 3.4.0
          */
         const RESPONSIVE_MOBILE = 'mobile';
-        /**
-         * Generic ID.
-         *
-         * Holds the unique ID.
-         *
-         * @access private
-         *
-         * @var string
-         */
-        private $id;
-        private $active_settings;
-        private $parsed_active_settings;
-        /**
-         * Parsed Dynamic Settings.
-         *
-         * @access private
-         *
-         * @var null|array
-         */
-        private $parsed_dynamic_settings;
-        /**
-         * Raw Data.
-         *
-         * Holds all the raw data including the element type, the child elements,
-         * the user data.
-         *
-         * @access private
-         *
-         * @var null|array
-         */
-        private $data;
-        /**
-         * The configuration.
-         *
-         * Holds the configuration used to generate the Elementor editor. It includes
-         * the element name, icon, categories, etc.
-         *
-         * @access private
-         *
-         * @var null|array
-         */
-        private $config;
-        /**
-         * Current section.
-         *
-         * Holds the current section while inserting a set of controls sections.
-         *
-         * @access private
-         *
-         * @var null|array
-         */
-        private $current_section;
-        /**
-         * Current tab.
-         *
-         * Holds the current tab while inserting a set of controls tabs.
-         *
-         * @access private
-         *
-         * @var null|array
-         */
-        private $current_tab;
-        /**
-         * Current popover.
-         *
-         * Holds the current popover while inserting a set of controls.
-         *
-         * @access private
-         *
-         * @var null|array
-         */
-        private $current_popover;
-        /**
-         * Injection point.
-         *
-         * Holds the injection point in the stack where the control will be inserted.
-         *
-         * @access private
-         *
-         * @var null|array
-         */
-        private $injection_point;
-        /**
-         * Data sanitized.
-         *
-         * @access private
-         *
-         * @var bool
-         */
-        private $settings_sanitized = false;
         /**
          * Get element name.
          *
@@ -428,7 +243,7 @@ namespace Elementor {
          *
          * @return string The name.
          */
-        public abstract function get_name();
+        abstract public function get_name();
         /**
          * Get unique name.
          *
@@ -467,6 +282,19 @@ namespace Elementor {
          * @return string The converted ID.
          */
         public function get_id_int()
+        {
+        }
+        /**
+         * Get widget number.
+         *
+         * Get the first three numbers of the element converted ID.
+         *
+         * @since 3.16
+         * @access public
+         *
+         * @return string The widget number.
+         */
+        public function get_widget_number(): string
         {
         }
         /**
@@ -553,7 +381,7 @@ namespace Elementor {
          *
          * @return array Active controls.
          */
-        public function get_active_controls(array $controls = null, array $settings = null)
+        public function get_active_controls(?array $controls = null, ?array $settings = null)
         {
         }
         /**
@@ -664,7 +492,7 @@ namespace Elementor {
          *
          * @return bool|array Position info.
          */
-        public final function get_position_info(array $position)
+        final public function get_position_info(array $position)
         {
         }
         /**
@@ -679,7 +507,7 @@ namespace Elementor {
          *
          * @return int Control key.
          */
-        public final function get_control_key($control_index)
+        final public function get_control_key($control_index)
         {
         }
         /**
@@ -694,7 +522,7 @@ namespace Elementor {
          *
          * @return false|int Control index.
          */
-        public final function get_control_index($control_key)
+        final public function get_control_index($control_key)
         {
         }
         /**
@@ -709,7 +537,7 @@ namespace Elementor {
          *
          * @return array Section controls
          */
-        public final function get_section_controls($section_id)
+        final public function get_section_controls($section_id)
         {
         }
         /**
@@ -727,21 +555,7 @@ namespace Elementor {
          * @param array  $options    Optional. Group control options. Default is an
          *                           empty array.
          */
-        public final function add_group_control($group_name, array $args = [], array $options = [])
-        {
-        }
-        /**
-         * Get scheme controls.
-         *
-         * Retrieve all the controls that use schemes.
-         *
-         * @since 1.4.0
-         * @access public
-         * @deprecated 3.0.0
-         *
-         * @return array Scheme controls.
-         */
-        public final function get_scheme_controls()
+        final public function add_group_control($group_name, array $args = [], array $options = [])
         {
         }
         /**
@@ -760,7 +574,7 @@ namespace Elementor {
          *
          * @return array Style controls.
          */
-        public final function get_style_controls(array $controls = null, array $settings = null)
+        final public function get_style_controls(?array $controls = null, ?array $settings = null)
         {
         }
         /**
@@ -773,14 +587,20 @@ namespace Elementor {
          *
          * @return array Tabs controls.
          */
-        public final function get_tabs_controls()
+        final public function get_tabs_controls()
         {
         }
         /**
          * Add new responsive control to stack.
          *
          * Register a set of controls to allow editing based on user screen size.
-         * This method registers three screen sizes: Desktop, Tablet and Mobile.
+         * This method registers one or more controls per screen size/device, depending on the current Responsive Control
+         * Duplication Mode. There are 3 control duplication modes:
+         * * 'off' - Only a single control is generated. In the Editor, this control is duplicated in JS.
+         * * 'on' - Multiple controls are generated, one control per enabled device/breakpoint + a default/desktop control.
+         * * 'dynamic' - If the control includes the `'dynamic' => 'active' => true` property - the control is duplicated,
+         *               once for each device/breakpoint + default/desktop.
+         *               If the control doesn't include the `'dynamic' => 'active' => true` property - the control is not duplicated.
          *
          * @since 1.4.0
          * @access public
@@ -790,7 +610,7 @@ namespace Elementor {
          * @param array  $options Optional. Responsive control options. Default is
          *                        an empty array.
          */
-        public final function add_responsive_control($id, array $args, $options = [])
+        final public function add_responsive_control($id, array $args, $options = [])
         {
         }
         /**
@@ -807,7 +627,7 @@ namespace Elementor {
          * @param array  $args    Responsive control arguments.
          * @param array  $options Optional. Additional options.
          */
-        public final function update_responsive_control($id, array $args, array $options = [])
+        final public function update_responsive_control($id, array $args, array $options = [])
         {
         }
         /**
@@ -820,7 +640,7 @@ namespace Elementor {
          *
          * @param string $id Responsive control ID.
          */
-        public final function remove_responsive_control($id)
+        final public function remove_responsive_control($id)
         {
         }
         /**
@@ -833,7 +653,7 @@ namespace Elementor {
          *
          * @return string Class name.
          */
-        public final function get_class_name()
+        final public function get_class_name()
         {
         }
         /**
@@ -846,7 +666,20 @@ namespace Elementor {
          *
          * @return array|null The config.
          */
-        public final function get_config()
+        final public function get_config()
+        {
+        }
+        /**
+         * Set a config property.
+         *
+         * Set a specific property of the config list for this controls-stack.
+         *
+         * @param string $key
+         * @param string $value
+         * @since 3.5.0
+         * @access public
+         */
+        public function set_config($key, $value)
         {
         }
         /**
@@ -859,7 +692,7 @@ namespace Elementor {
          *
          * @return array Settings keys for each control.
          */
-        public final function get_frontend_settings_keys()
+        final public function get_frontend_settings_keys()
         {
         }
         /**
@@ -894,6 +727,9 @@ namespace Elementor {
         {
         }
         /**
+         * @param null $setting
+         * @param null $settings
+         * @return array|mixed|null
          * @since 2.0.14
          * @access public
          */
@@ -905,14 +741,14 @@ namespace Elementor {
          *
          * Retrieve the settings from all the active controls.
          *
-         * @since 1.4.0
+         * @param array|null $settings Optional. Controls settings. Default is null.
+         * @param array|null $controls Optional. An array of controls. Default is null.
+         *
+         * @return array Active settings.
          * @since 2.1.0 Added the `controls` and the `settings` parameters.
          * @access public
          *
-         * @param array $controls Optional. An array of controls. Default is null.
-         * @param array $settings Optional. Controls settings. Default is null.
-         *
-         * @return array Active settings.
+         * @since 1.4.0
          */
         public function get_active_settings($settings = null, $controls = null)
         {
@@ -988,19 +824,28 @@ namespace Elementor {
         {
         }
         /**
+         * Get Responsive Control Device Suffix
+         *
+         * @deprecated 3.7.6 Use `Elementor\Controls_Manager::get_responsive_control_device_suffix()` instead.
+         * @param array $control
+         * @return string $device suffix
+         */
+        protected function get_responsive_control_device_suffix($control)
+        {
+        }
+        /**
          * Whether the control is visible or not.
          *
          * Used to determine whether the control is visible or not.
          *
+         * @param array $control The control.
+         * @param null  $values Optional. Condition values. Default is null.
+         * @param null  $controls
+         * @return bool Whether the control is visible.
          * @since 1.4.0
          * @access public
-         *
-         * @param array $control The control.
-         * @param array $values  Optional. Condition values. Default is null.
-         *
-         * @return bool Whether the control is visible.
          */
-        public function is_control_visible($control, $values = null)
+        public function is_control_visible($control, $values = null, $controls = null)
         {
         }
         /**
@@ -1113,7 +958,7 @@ namespace Elementor {
          * @since 1.9.0
          * @access public
          */
-        public final function start_popover()
+        final public function start_popover()
         {
         }
         /**
@@ -1127,7 +972,119 @@ namespace Elementor {
          * @since 1.9.0
          * @access public
          */
-        public final function end_popover()
+        final public function end_popover()
+        {
+        }
+        /**
+         * Add render attribute.
+         *
+         * Used to add attributes to a specific HTML element.
+         *
+         * The HTML tag is represented by the element parameter, then you need to
+         * define the attribute key and the attribute key. The final result will be:
+         * `<element attribute_key="attribute_value">`.
+         *
+         * Example usage:
+         *
+         * `$this->add_render_attribute( 'wrapper', 'class', 'custom-widget-wrapper-class' );`
+         * `$this->add_render_attribute( 'widget', 'id', 'custom-widget-id' );`
+         * `$this->add_render_attribute( 'button', [ 'class' => 'custom-button-class', 'id' => 'custom-button-id' ] );`
+         *
+         * @since 1.0.0
+         * @access public
+         *
+         * @param array|string $element   The HTML element.
+         * @param array|string $key       Optional. Attribute key. Default is null.
+         * @param array|string $value     Optional. Attribute value. Default is null.
+         * @param bool         $overwrite Optional. Whether to overwrite existing
+         *                                attribute. Default is false, not to overwrite.
+         *
+         * @return self Current instance of the element.
+         */
+        public function add_render_attribute($element, $key = null, $value = null, $overwrite = false)
+        {
+        }
+        /**
+         * Get Render Attributes
+         *
+         * Used to retrieve render attribute.
+         *
+         * The returned array is either all elements and their attributes if no `$element` is specified, an array of all
+         * attributes of a specific element or a specific attribute properties if `$key` is specified.
+         *
+         * Returns null if one of the requested parameters isn't set.
+         *
+         * @since 2.2.6
+         * @access public
+         * @param string $element
+         * @param string $key
+         *
+         * @return array
+         */
+        public function get_render_attributes($element = '', $key = '')
+        {
+        }
+        /**
+         * Set render attribute.
+         *
+         * Used to set the value of the HTML element render attribute or to update
+         * an existing render attribute.
+         *
+         * @since 1.0.0
+         * @access public
+         *
+         * @param array|string $element The HTML element.
+         * @param array|string $key     Optional. Attribute key. Default is null.
+         * @param array|string $value   Optional. Attribute value. Default is null.
+         *
+         * @return self Current instance of the element.
+         */
+        public function set_render_attribute($element, $key = null, $value = null)
+        {
+        }
+        /**
+         * Remove render attribute.
+         *
+         * Used to remove an element (with its keys and their values), key (with its values),
+         * or value/s from an HTML element's render attribute.
+         *
+         * @since 2.7.0
+         * @access public
+         *
+         * @param string       $element       The HTML element.
+         * @param string       $key           Optional. Attribute key. Default is null.
+         * @param array|string $values   Optional. Attribute value/s. Default is null.
+         */
+        public function remove_render_attribute($element, $key = null, $values = null)
+        {
+        }
+        /**
+         * Get render attribute string.
+         *
+         * Used to retrieve the value of the render attribute.
+         *
+         * @since 1.0.0
+         * @access public
+         *
+         * @param string $element The element.
+         *
+         * @return string Render attribute string, or an empty string if the attribute
+         *                is empty or not exist.
+         */
+        public function get_render_attribute_string($element)
+        {
+        }
+        /**
+         * Print render attribute string.
+         *
+         * Used to output the rendered attribute.
+         *
+         * @since 2.0.0
+         * @access public
+         *
+         * @param array|string $element The element.
+         */
+        public function print_render_attribute_string($element)
         {
         }
         /**
@@ -1139,6 +1096,20 @@ namespace Elementor {
          * @access public
          */
         public function print_template()
+        {
+        }
+        /**
+         * On import update dynamic content (e.g. post and term IDs).
+         *
+         * @since 3.8.0
+         *
+         * @param array      $config   The config of the passed element.
+         * @param array      $data     The data that requires updating/replacement when imported.
+         * @param array|null $controls The available controls.
+         *
+         * @return array Element data.
+         */
+        public static function on_import_update_dynamic_content(array $config, array $data, $controls = null): array
         {
         }
         /**
@@ -1165,7 +1136,7 @@ namespace Elementor {
          *     @type string $of   Control/Section ID.
          * }
          */
-        public final function start_injection(array $position)
+        final public function start_injection(array $position)
         {
         }
         /**
@@ -1180,7 +1151,7 @@ namespace Elementor {
          * @since 1.7.1
          * @access public
          */
-        public final function end_injection()
+        final public function end_injection()
         {
         }
         /**
@@ -1195,7 +1166,7 @@ namespace Elementor {
          * @return array|null An array when an injection point is defined, null
          *                    otherwise.
          */
-        public final function get_injection_point()
+        final public function get_injection_point()
         {
         }
         /**
@@ -1211,7 +1182,7 @@ namespace Elementor {
          *
          * @since 1.4.0
          * @access protected
-         * @deprecated 3.1.0 Use `Controls_Stack::register_controls()` instead
+         * @deprecated 3.1.0 Use `register_controls()` method instead.
          */
         protected function _register_controls()
         {
@@ -1274,7 +1245,7 @@ namespace Elementor {
          * the tabs assigned to the control.
          *
          * @since 1.4.0
-         * @deprecated 2.9.0 use `get_initial_config()` instead
+         * @deprecated 2.9.0 Use `get_initial_config()` method instead.
          * @access protected
          *
          * @return array The initial config.
@@ -1353,7 +1324,7 @@ namespace Elementor {
          * Used to generate the live preview, using a Backbone JavaScript template.
          *
          * @since 2.0.0
-         * @deprecated 2.9.0 use `content_template()` instead
+         * @deprecated 2.9.0 Use `content_template()` method instead.
          * @access protected
          */
         protected function _content_template()
@@ -1392,29 +1363,12 @@ namespace Elementor {
          * Set the raw data, the ID and the parsed settings.
          *
          * @since 1.4.0
-         * @deprecated 2.9.0 use `init()` instead
+         * @deprecated 2.9.0 Use `init()` method instead.
          * @access protected
          *
          * @param array $data Initial data.
          */
         protected function _init($data)
-        {
-        }
-        /**
-         * Sanitize initial data.
-         *
-         * Performs settings cleaning and sanitization.
-         *
-         * @since 2.1.5
-         * @access private
-         *
-         * @param array $settings Settings to sanitize.
-         * @param array $controls Optional. An array of controls. Default is an
-         *                        empty array.
-         *
-         * @return array Sanitized settings.
-         */
-        private function sanitize_settings(array $settings, array $controls = [])
         {
         }
         /**
@@ -1445,70 +1399,6 @@ namespace Elementor {
      */
     abstract class Element_Base extends \Elementor\Controls_Stack
     {
-        /**
-         * Child elements.
-         *
-         * Holds all the child elements of the element.
-         *
-         * @access private
-         *
-         * @var Element_Base[]
-         */
-        private $children;
-        /**
-         * Element render attributes.
-         *
-         * Holds all the render attributes of the element. Used to store data like
-         * the HTML class name and the class value, or HTML element ID name and value.
-         *
-         * @access private
-         *
-         * @var array
-         */
-        private $render_attributes = [];
-        /**
-         * Element default arguments.
-         *
-         * Holds all the default arguments of the element. Used to store additional
-         * data. For example WordPress widgets use this to store widget names.
-         *
-         * @access private
-         *
-         * @var array
-         */
-        private $default_args = [];
-        /**
-         * Is type instance.
-         *
-         * Whether the element is an instance of that type or not.
-         *
-         * @access private
-         *
-         * @var bool
-         */
-        private $is_type_instance = true;
-        /**
-         * Depended scripts.
-         *
-         * Holds all the element depended scripts to enqueue.
-         *
-         * @since 1.9.0
-         * @access private
-         *
-         * @var array
-         */
-        private $depended_scripts = [];
-        /**
-         * Depended styles.
-         *
-         * Holds all the element depended styles to enqueue.
-         *
-         * @since 1.9.0
-         * @access private
-         *
-         * @var array
-         */
-        private $depended_styles = [];
         /**
          * Add script depends.
          *
@@ -1548,6 +1438,9 @@ namespace Elementor {
         public function get_script_depends()
         {
         }
+        public function get_global_scripts()
+        {
+        }
         /**
          * Enqueue scripts.
          *
@@ -1557,7 +1450,7 @@ namespace Elementor {
          * @since 1.3.0
          * @access public
          */
-        public final function enqueue_scripts()
+        final public function enqueue_scripts()
         {
         }
         /**
@@ -1582,7 +1475,7 @@ namespace Elementor {
          * @since 1.9.0
          * @access public
          */
-        public final function enqueue_styles()
+        final public function enqueue_styles()
         {
         }
         /**
@@ -1591,7 +1484,7 @@ namespace Elementor {
          * @access public
          * @static
          */
-        public static final function add_edit_tool()
+        final public static function add_edit_tool()
         {
         }
         /**
@@ -1600,7 +1493,7 @@ namespace Elementor {
          * @access public
          * @static
          */
-        public static final function is_edit_buttons_enabled()
+        final public static function is_edit_buttons_enabled()
         {
         }
         /**
@@ -1618,7 +1511,7 @@ namespace Elementor {
          *
          * @return Element_Base
          */
-        protected abstract function _get_default_child_type(array $element_data);
+        abstract protected function _get_default_child_type(array $element_data);
         /**
          * Before element rendering.
          *
@@ -1694,6 +1587,19 @@ namespace Elementor {
         {
         }
         /**
+         * Whether the element returns dynamic content.
+         *
+         * Set to determine whether to cache the element output or not.
+         *
+         * @since 3.22.0
+         * @access protected
+         *
+         * @return bool Whether to cache the element output.
+         */
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
          * Get child elements.
          *
          * Retrieve all the child elements of this element.
@@ -1723,6 +1629,20 @@ namespace Elementor {
         {
         }
         /**
+         * Get panel presets.
+         *
+         * Used for displaying the widget in the panel multiple times, but with different defaults values,
+         * icon, title etc.
+         *
+         * @since 3.16.0
+         * @access public
+         *
+         * @return array
+         */
+        public function get_panel_presets()
+        {
+        }
+        /**
          * Add new child element.
          *
          * Register new child element to allow hierarchy.
@@ -1735,35 +1655,6 @@ namespace Elementor {
          * @return Element_Base|false Child element instance, or false if failed.
          */
         public function add_child(array $child_data, array $child_args = [])
-        {
-        }
-        /**
-         * Add render attribute.
-         *
-         * Used to add attributes to a specific HTML element.
-         *
-         * The HTML tag is represented by the element parameter, then you need to
-         * define the attribute key and the attribute key. The final result will be:
-         * `<element attribute_key="attribute_value">`.
-         *
-         * Example usage:
-         *
-         * `$this->add_render_attribute( 'wrapper', 'class', 'custom-widget-wrapper-class' );`
-         * `$this->add_render_attribute( 'widget', 'id', 'custom-widget-id' );`
-         * `$this->add_render_attribute( 'button', [ 'class' => 'custom-button-class', 'id' => 'custom-button-id' ] );`
-         *
-         * @since 1.0.0
-         * @access public
-         *
-         * @param array|string $element   The HTML element.
-         * @param array|string $key       Optional. Attribute key. Default is null.
-         * @param array|string $value     Optional. Attribute value. Default is null.
-         * @param bool         $overwrite Optional. Whether to overwrite existing
-         *                                attribute. Default is false, not to overwrite.
-         *
-         * @return Element_Base Current instance of the element.
-         */
-        public function add_render_attribute($element, $key = null, $value = null, $overwrite = false)
         {
         }
         /**
@@ -1782,96 +1673,13 @@ namespace Elementor {
          * @access public
          *
          * @param array|string $element   The HTML element.
-         * @param array $url_control      Array of link settings.
-         * @param bool $overwrite         Optional. Whether to overwrite existing
-         *                                attribute. Default is false, not to overwrite.
+         * @param array        $url_control      Array of link settings.
+         * @param bool         $overwrite         Optional. Whether to overwrite existing
+         *                                        attribute. Default is false, not to overwrite.
          *
          * @return Element_Base Current instance of the element.
          */
         public function add_link_attributes($element, array $url_control, $overwrite = false)
-        {
-        }
-        /**
-         * Get Render Attributes
-         *
-         * Used to retrieve render attribute.
-         *
-         * The returned array is either all elements and their attributes if no `$element` is specified, an array of all
-         * attributes of a specific element or a specific attribute properties if `$key` is specified.
-         *
-         * Returns null if one of the requested parameters isn't set.
-         *
-         * @since 2.2.6
-         * @access public
-         * @param string $element
-         * @param string $key
-         *
-         * @return array
-         */
-        public function get_render_attributes($element = '', $key = '')
-        {
-        }
-        /**
-         * Set render attribute.
-         *
-         * Used to set the value of the HTML element render attribute or to update
-         * an existing render attribute.
-         *
-         * @since 1.0.0
-         * @access public
-         *
-         * @param array|string $element The HTML element.
-         * @param array|string $key     Optional. Attribute key. Default is null.
-         * @param array|string $value   Optional. Attribute value. Default is null.
-         *
-         * @return Element_Base Current instance of the element.
-         */
-        public function set_render_attribute($element, $key = null, $value = null)
-        {
-        }
-        /**
-         * Remove render attribute.
-         *
-         * Used to remove an element (with its keys and their values), key (with its values),
-         * or value/s from an HTML element's render attribute.
-         *
-         * @since 2.7.0
-         * @access public
-         *
-         * @param string $element       The HTML element.
-         * @param string $key           Optional. Attribute key. Default is null.
-         * @param array|string $values   Optional. Attribute value/s. Default is null.
-         */
-        public function remove_render_attribute($element, $key = null, $values = null)
-        {
-        }
-        /**
-         * Get render attribute string.
-         *
-         * Used to retrieve the value of the render attribute.
-         *
-         * @since 1.0.0
-         * @access public
-         *
-         * @param string $element The element.
-         *
-         * @return string Render attribute string, or an empty string if the attribute
-         *                is empty or not exist.
-         */
-        public function get_render_attribute_string($element)
-        {
-        }
-        /**
-         * Print render attribute string.
-         *
-         * Used to output the rendered attribute.
-         *
-         * @since 2.0.0
-         * @access public
-         *
-         * @param array|string $element The element.
-         */
-        public function print_render_attribute_string($element)
         {
         }
         /**
@@ -1883,6 +1691,9 @@ namespace Elementor {
          * @access public
          */
         public function print_element()
+        {
+        }
+        protected function should_render_shortcode()
         {
         }
         /**
@@ -1905,6 +1716,9 @@ namespace Elementor {
          * @return array Element raw data.
          */
         public function get_raw_data($with_html_content = false)
+        {
+        }
+        public function get_data_for_save()
         {
         }
         /**
@@ -1936,13 +1750,27 @@ namespace Elementor {
         {
         }
         /**
+         * On import update dynamic content (e.g. post and term IDs).
+         *
+         * @since 3.8.0
+         *
+         * @param array      $config   The config of the passed element.
+         * @param array      $data     The data that requires updating/replacement when imported.
+         * @param array|null $controls The available controls.
+         *
+         * @return array Element data.
+         */
+        public static function on_import_update_dynamic_content(array $config, array $data, $controls = null): array
+        {
+        }
+        /**
          * Add render attributes.
          *
          * Used to add attributes to the current element wrapper HTML tag.
          *
          * @since 1.3.0
          * @access protected
-         * @deprecated 3.1.0
+         * @deprecated 3.1.0 Use `add_render_attribute()` method instead.
          */
         protected function _add_render_attributes()
         {
@@ -1956,6 +1784,31 @@ namespace Elementor {
          * @access protected
          */
         protected function add_render_attributes()
+        {
+        }
+        /**
+         * Register the Transform controls in the advanced tab of the element.
+         *
+         * Previously registered under the Widget_Common class, but registered a more fundamental level now to enable access from other widgets.
+         *
+         * @param string $element_selector
+         * @param string $transform_selector_class
+         * @return void
+         * @since 3.9.0
+         * @access protected
+         */
+        protected function register_transform_section($element_selector = '', $transform_selector_class = ' > .elementor-widget-container')
+        {
+        }
+        /**
+         * Add Hidden Device Controls
+         *
+         * Adds controls for hiding elements within certain devices' viewport widths. Adds a control for each active device.
+         *
+         * @since 3.4.0
+         * @access protected
+         */
+        protected function add_hidden_device_controls()
         {
         }
         /**
@@ -1978,6 +1831,7 @@ namespace Elementor {
          *
          * @since 1.0.0
          * @access protected
+         * @deprecated 3.1.0 Use `print_content()` method instead.
          */
         protected function _print_content()
         {
@@ -2010,29 +1864,16 @@ namespace Elementor {
         {
         }
         /**
-         * Get child type.
+         * A Base method for sanitizing the settings before save.
+         * This method is meant to be overridden by the element.
          *
-         * Retrieve the element child type based on element data.
-         *
-         * @since 2.0.0
-         * @access private
-         *
-         * @param array $element_data Element ID.
-         *
-         * @return Element_Base|false Child type or false if type not found.
+         * @param array $settings
+         * @return array
          */
-        private function get_child_type($element_data)
+        protected function on_save(array $settings)
         {
         }
-        /**
-         * Initialize children.
-         *
-         * Initializing the element child elements.
-         *
-         * @since 2.0.0
-         * @access private
-         */
-        private function init_children()
+        public function has_widget_inner_wrapper(): bool
         {
         }
         /**
@@ -2049,7 +1890,7 @@ namespace Elementor {
          * @param array      $data Optional. Element data. Default is an empty array.
          * @param array|null $args Optional. Element default arguments. Default is null.
          **/
-        public function __construct(array $data = [], array $args = null)
+        public function __construct(array $data = [], ?array $args = null)
         {
         }
     }
@@ -2074,7 +1915,7 @@ namespace Elementor {
          * @access public
          * @abstract
          */
-        public abstract function get_id();
+        abstract public function get_id();
         /**
          * Get self title.
          *
@@ -2083,16 +1924,16 @@ namespace Elementor {
          * @access public
          * @abstract
          */
-        public abstract function get_title();
+        abstract public function get_title();
         /**
          * Constructor.
          *
          * Initializing the base class by setting parent stack.
          *
          * @access public
-         * @param Controls_Stack $parent
+         * @param Controls_Stack $element_parent
          */
-        public function __construct($parent)
+        public function __construct($element_parent)
         {
         }
         /**
@@ -2166,7 +2007,6 @@ namespace Elementor {
          * @param string $group_name Group control name.
          * @param array  $args       Group control arguments. Default is an empty array.
          * @param array  $options
-         *
          */
         public function add_group_control($group_name, $args, $options = [])
         {
@@ -2301,9 +2141,9 @@ namespace Elementor {
          *
          * @since 1.0.0
          * @access public
-         * @param Widget_Base $parent
+         * @param Widget_Base $element_parent
          */
-        public function __construct(\Elementor\Widget_Base $parent)
+        public function __construct(\Elementor\Widget_Base $element_parent)
         {
         }
         /**
@@ -2315,7 +2155,7 @@ namespace Elementor {
          * @access public
          * @abstract
          */
-        public abstract function render();
+        abstract public function render();
         /**
          * Render element in static mode.
          *
@@ -2375,7 +2215,7 @@ namespace Elementor {
          *
          * @param string $control_base_id Control base ID.
          *
-         * @return Widget_Base Widget instance.
+         * @return mixed
          */
         public function get_instance_value($control_base_id)
         {
@@ -2406,7 +2246,6 @@ namespace Elementor {
          * @return bool True if skin added, False otherwise.
          * @since 3.0.0 New `$options` parameter added.
          * @access public
-         *
          */
         public function add_control($id, $args = [], $options = [])
         {
@@ -2439,7 +2278,6 @@ namespace Elementor {
          *
          * @since  1.0.5
          * @access public
-         *
          */
         public function add_responsive_control($id, $args, $options = [])
         {
@@ -2483,9 +2321,8 @@ namespace Elementor {
          *
          * @since  1.0.0
          * @access public
-         *
          */
-        public final function add_group_control($group_name, $args = [], $options = [])
+        final public function add_group_control($group_name, $args = [], $options = [])
         {
         }
         /**
@@ -2496,9 +2333,9 @@ namespace Elementor {
          * @since 1.0.0
          * @access public
          *
-         * @param Widget_Base $parent Parent widget.
+         * @param Widget_Base $element_parent Parent widget.
          */
-        public function set_parent($parent)
+        public function set_parent($element_parent)
         {
         }
     }
@@ -2528,6 +2365,18 @@ namespace Elementor {
          * @var bool
          */
         protected $_has_template_content = true;
+        /**
+         * Registered Runtime Widgets.
+         *
+         * Registering in runtime all widgets that are being used on the page.
+         *
+         * @since 3.3.0
+         * @access public
+         * @static
+         *
+         * @var array
+         */
+        public static $registered_runtime_widgets = [];
         /**
          * Get element type.
          *
@@ -2579,6 +2428,19 @@ namespace Elementor {
          * @return array Widget categories.
          */
         public function get_categories()
+        {
+        }
+        /**
+         * Get widget upsale data.
+         *
+         * Retrieve the widget promotion data.
+         *
+         * @since 3.18.0
+         * @access protected
+         *
+         * @return array|null Widget promotion data.
+         */
+        protected function get_upsale_data()
         {
         }
         /**
@@ -2643,6 +2505,18 @@ namespace Elementor {
         {
         }
         /**
+         * Hide on search.
+         *
+         * Whether to hide the widget on search in the panel or not. By default returns false.
+         *
+         * @access public
+         *
+         * @return bool Whether to hide the widget when searching for widget or not.
+         */
+        public function hide_on_search()
+        {
+        }
+        /**
          * Start widget controls section.
          *
          * Used to add a new section of controls to the widget. Regular controls and
@@ -2661,23 +2535,11 @@ namespace Elementor {
         {
         }
         /**
-         * Register the Skin Control if the widget has skins.
-         *
-         * An internal method that is used to add a skin control to the widget.
-         * Added at the top of the controls section.
-         *
-         * @since 2.0.0
-         * @access private
-         */
-        private function register_skin_control()
-        {
-        }
-        /**
          * Register widget skins - deprecated prefixed method
          *
          * @since 1.7.12
          * @access protected
-         * @deprecated 3.1.0
+         * @deprecated 3.1.0 Use `register_skins()` method instead.
          */
         protected function _register_skins()
         {
@@ -2755,6 +2617,18 @@ namespace Elementor {
         {
         }
         /**
+         * Safe print parsed text editor.
+         *
+         * @uses static::parse_text_editor.
+         *
+         * @access protected
+         *
+         * @param string $content Text editor content.
+         */
+        final protected function print_text_editor($content)
+        {
+        }
+        /**
          * Get HTML wrapper class.
          *
          * Retrieve the widget container class. Can be used to override the
@@ -2799,16 +2673,15 @@ namespace Elementor {
          * Used to add Light-Box-related data attributes to links that open media files.
          *
          * @param array|string $element         The link HTML element.
-         * @param int $id                       The ID of the image
-         * @param string $lightbox_setting_key  The setting key that dictates weather to open the image in a lightbox
-         * @param string $group_id              Unique ID for a group of lightbox images
-         * @param bool $overwrite               Optional. Whether to overwrite existing
-         *                                      attribute. Default is false, not to overwrite.
+         * @param int          $id                       The ID of the image.
+         * @param string       $lightbox_setting_key  The setting key that dictates whether to open the image in a lightbox.
+         * @param string       $group_id              Unique ID for a group of lightbox images.
+         * @param bool         $overwrite               Optional. Whether to overwrite existing
+         *                                              attribute. Default is false, not to overwrite.
          *
          * @return Widget_Base Current instance of the widget.
          * @since 2.9.0
          * @access public
-         *
          */
         public function add_lightbox_data_attributes($element, $id = null, $lightbox_setting_key = null, $group_id = null, $overwrite = false)
         {
@@ -2825,6 +2698,9 @@ namespace Elementor {
          * @access public
          */
         public function render_content()
+        {
+        }
+        protected function is_widget_first_render($widget_name)
         {
         }
         /**
@@ -2908,6 +2784,18 @@ namespace Elementor {
         {
         }
         /**
+         * Print a setting content without escaping.
+         *
+         * Script tags are allowed on frontend according to the WP theme securing policy.
+         *
+         * @param string $setting
+         * @param null   $repeater_name
+         * @param null   $index
+         */
+        final public function print_unescaped_setting($setting, $repeater_name = null, $index = null)
+        {
+        }
+        /**
          * Get default data.
          *
          * Retrieve the default widget data. Used to reset the data on initialization.
@@ -2955,7 +2843,7 @@ namespace Elementor {
          *
          * @param string $setting_key      The current setting key inside the repeater item (e.g. `tab_title`).
          * @param string $repeater_key     The repeater key containing the array of all the items in the repeater (e.g. `tabs`).
-         * @param int $repeater_item_index The current item index in the repeater array (e.g. `3`).
+         * @param int    $repeater_item_index The current item index in the repeater array (e.g. `3`).
          *
          * @return string The repeater setting key (e.g. `tabs.3.tab_title`).
          */
@@ -3073,12 +2961,53 @@ namespace Elementor {
         {
         }
         /**
-         * @param string $plugin_title  Plugin's title
-         * @param string $since         Plugin version widget was deprecated
-         * @param string $last          Plugin version in which the widget will be removed
-         * @param string $replacement   Widget replacement
+         * Get group name.
+         *
+         * Some widgets need to use group names, this method allows you to create them.
+         * By default it retrieves the regular name.
+         *
+         * @since 3.3.0
+         * @access public
+         *
+         * @return string Unique name.
+         */
+        public function get_group_name()
+        {
+        }
+        /**
+         * @param string $plugin_title  Plugin's title.
+         * @param string $since         Plugin version widget was deprecated.
+         * @param string $last          Plugin version in which the widget will be removed.
+         * @param string $replacement   Widget replacement.
          */
         protected function deprecated_notice($plugin_title, $since, $last = '', $replacement = '')
+        {
+        }
+        /**
+         * Init controls.
+         *
+         * Reset the `is_first_section` flag to true, so when the Stacks are cleared
+         * all the controls will be registered again with their skins and settings.
+         *
+         * @since 3.14.0
+         * @access protected
+         */
+        protected function init_controls()
+        {
+        }
+        public function register_runtime_widget($widget_name)
+        {
+        }
+        /**
+         * Mark widget as deprecated.
+         *
+         * Use `get_deprecation_message()` method to print the message control at specific location in register_controls().
+         *
+         * @param string $version            The version of Elementor that deprecated the widget.
+         * @param string $message          A message regarding the deprecation.
+         * @param string $replacement    The widget that should be used instead.
+         */
+        protected function add_deprecation_message($version, $message, $replacement)
         {
         }
     }
@@ -3095,31 +3024,6 @@ namespace Elementor {
         const NEWSLETTER_TERMS_URL = 'https://go.elementor.com/beta-testers-newsletter-terms';
         const NEWSLETTER_PRIVACY_URL = 'https://go.elementor.com/beta-testers-newsletter-privacy';
         const BETA_TESTER_SIGNUP = 'beta_tester_signup';
-        /**
-         * Transient key.
-         *
-         * Holds the Elementor beta testers transient key.
-         *
-         * @since 1.5.0
-         * @access private
-         * @static
-         *
-         * @var string Transient key.
-         */
-        private $transient_key;
-        /**
-         * Get beta version.
-         *
-         * Retrieve Elementor beta version from wp.org plugin repository.
-         *
-         * @since 1.5.0
-         * @access private
-         *
-         * @return string|false Beta version or false.
-         */
-        private function get_beta_version()
-        {
-        }
         /**
          * Check version.
          *
@@ -3174,7 +3078,7 @@ namespace Elementor {
         public static function register_actions()
         {
         }
-        public static function document_post_deprecated_hooks($instance, $section_id, $args)
+        public static function return_active()
         {
         }
         public static function clear_3rd_party_cache()
@@ -3208,18 +3112,6 @@ namespace Elementor {
         {
         }
         public static function filter_library_post_type($post_types)
-        {
-        }
-        /**
-         * Polylang compatibility.
-         *
-         * Fix Polylang compatibility with Elementor.
-         *
-         * @since 2.0.0
-         * @access private
-         * @static
-         */
-        private static function polylang_compatibility()
         {
         }
         /**
@@ -3349,16 +3241,6 @@ namespace Elementor {
     abstract class Base_Control extends \Elementor\Core\Base\Base_Object
     {
         /**
-         * Base settings.
-         *
-         * Holds all the base settings of the control.
-         *
-         * @access private
-         *
-         * @var array
-         */
-        private $_base_settings = ['label' => '', 'description' => '', 'show_label' => true, 'label_block' => false, 'separator' => 'default'];
-        /**
          * Get features.
          *
          * Retrieve the list of all the available features. Currently Elementor uses only
@@ -3382,7 +3264,7 @@ namespace Elementor {
          * @access public
          * @abstract
          */
-        public abstract function get_type();
+        abstract public function get_type();
         /**
          * Control base constructor.
          *
@@ -3418,7 +3300,7 @@ namespace Elementor {
          * @access public
          * @abstract
          */
-        public abstract function content_template();
+        abstract public function content_template();
         /**
          * Print control template.
          *
@@ -3429,7 +3311,7 @@ namespace Elementor {
          * @since 1.5.0
          * @access public
          */
-        public final function print_template()
+        final public function print_template()
         {
         }
         /**
@@ -3439,6 +3321,95 @@ namespace Elementor {
          * settings while initializing the control.
          *
          * @since 1.5.0
+         * @access protected
+         *
+         * @return array Control default settings.
+         */
+        protected function get_default_settings()
+        {
+        }
+        public static function get_assets($setting)
+        {
+        }
+        /**
+         * Update value of control that needs to be updated after import.
+         *
+         * @param mixed $value
+         * @param array $control_args
+         * @param array $config
+         *
+         * @return mixed
+         */
+        public function on_import_update_settings($value, array $control_args, array $config)
+        {
+        }
+    }
+    /**
+     * Elementor base UI control.
+     *
+     * An abstract class for creating new UI controls in the panel.
+     *
+     * @abstract
+     */
+    abstract class Base_UI_Control extends \Elementor\Base_Control
+    {
+        /**
+         * Get features.
+         *
+         * Retrieve the list of all the available features.
+         *
+         * @since 1.5.0
+         * @access public
+         * @static
+         *
+         * @return array Features array.
+         */
+        public static function get_features()
+        {
+        }
+    }
+    /**
+     * Elementor alert control.
+     *
+     * A base control for creating alerts in the Editor panels.
+     *
+     * @since 3.19.0
+     */
+    class Control_Alert extends \Elementor\Base_UI_Control
+    {
+        /**
+         * Get alert control type.
+         *
+         * Retrieve the control type, in this case `alert`.
+         *
+         * @since 3.19.0
+         * @access public
+         *
+         * @return string Control type.
+         */
+        public function get_type()
+        {
+        }
+        /**
+         * Render alert control output in the editor.
+         *
+         * Used to generate the control HTML in the editor using Underscore JS
+         * template. The variables for the class are available using `data` JS
+         * object.
+         *
+         * @since 3.19.0
+         * @access public
+         */
+        public function content_template()
+        {
+        }
+        /**
+         * Get alert control default settings.
+         *
+         * Retrieve the default settings of the alert control. Used to return the
+         * default settings while initializing the alert control.
+         *
+         * @since 3.19.0
          * @access protected
          *
          * @return array Control default settings.
@@ -3457,6 +3428,9 @@ namespace Elementor {
      */
     abstract class Base_Data_Control extends \Elementor\Base_Control
     {
+        public function __construct()
+        {
+        }
         /**
          * Get data control default value.
          *
@@ -3479,8 +3453,8 @@ namespace Elementor {
          * @since 1.5.0
          * @access public
          *
-         * @param array $control  Control
-         * @param array $settings Element settings
+         * @param array $control  Control.
+         * @param array $settings Element settings.
          *
          * @return mixed Control values.
          */
@@ -3539,6 +3513,19 @@ namespace Elementor {
         protected function get_control_uid($input_type = 'default')
         {
         }
+        /**
+         * Safe Print data control unique ID.
+         *
+         * Retrieve the unique ID of the control. Used to set a unique CSS ID for the
+         * element.
+         *
+         * @access protected
+         *
+         * @param string $input_type Input type. Default is 'default'.
+         */
+        protected function print_control_uid($input_type = 'default')
+        {
+        }
     }
     /**
      * Elementor animation control.
@@ -3591,6 +3578,9 @@ namespace Elementor {
         public static function get_animations()
         {
         }
+        public static function get_default_animations()
+        {
+        }
         /**
          * Render animations control template.
          *
@@ -3604,6 +3594,9 @@ namespace Elementor {
         public function content_template()
         {
         }
+        public static function get_assets($setting)
+        {
+        }
     }
     abstract class Base_Icon_Font
     {
@@ -3615,7 +3608,7 @@ namespace Elementor {
          * @access public
          * @abstract
          */
-        public abstract function get_type();
+        abstract public function get_type();
         /**
          * Enqueue Icon scripts and styles.
          *
@@ -3623,13 +3616,9 @@ namespace Elementor {
          *
          * @access public
          */
-        public abstract function enqueue();
-        /**
-         * get_css_prefix
-         * @return string
-         */
-        public abstract function get_css_prefix();
-        public abstract function get_icons();
+        abstract public function enqueue();
+        abstract public function get_css_prefix();
+        abstract public function get_icons();
         public function __construct()
         {
         }
@@ -3668,8 +3657,8 @@ namespace Elementor {
          * @since 1.0.0
          * @access public
          *
-         * @param array $control  Control
-         * @param array $settings Settings
+         * @param array $control  Control.
+         * @param array $settings Settings.
          *
          * @return mixed Control values.
          */
@@ -3687,36 +3676,12 @@ namespace Elementor {
          * @access public
          *
          * @param string $css_property  CSS property.
-         * @param array $control_value Control value.
+         * @param array  $control_value Control value.
          * @param array  $control_data Control Data.
          *
          * @return array Control style value.
          */
         public function get_style_value($css_property, $control_value, array $control_data)
-        {
-        }
-    }
-    /**
-     * Elementor base UI control.
-     *
-     * An abstract class for creating new UI controls in the panel.
-     *
-     * @abstract
-     */
-    abstract class Base_UI_Control extends \Elementor\Base_Control
-    {
-        /**
-         * Get features.
-         *
-         * Retrieve the list of all the available features.
-         *
-         * @since 1.5.0
-         * @access public
-         * @static
-         *
-         * @return array Features array.
-         */
-        public static function get_features()
         {
         }
     }
@@ -3767,6 +3732,9 @@ namespace Elementor {
          * @access protected
          */
         protected function print_units_template()
+        {
+        }
+        public function get_style_value($css_property, $control_value, array $control_data)
         {
         }
     }
@@ -4182,6 +4150,9 @@ namespace Elementor {
         public function get_default_value()
         {
         }
+        public function get_singular_name()
+        {
+        }
         /**
          * Get dimensions control default settings.
          *
@@ -4194,6 +4165,9 @@ namespace Elementor {
          * @return array Control default settings.
          */
         protected function get_default_settings()
+        {
+        }
+        protected function get_dimensions()
         {
         }
         /**
@@ -4231,21 +4205,6 @@ namespace Elementor {
          * @return string Control type.
          */
         public function get_type()
-        {
-        }
-        /**
-         * Get divider control default settings.
-         *
-         * Retrieve the default settings of the divider control. Used to
-         * return the default settings while initializing the divider
-         * control.
-         *
-         * @since 2.0.0
-         * @access protected
-         *
-         * @return array Control default settings.
-         */
-        protected function get_default_settings()
         {
         }
         /**
@@ -4297,6 +4256,12 @@ namespace Elementor {
          * @return array Control type.
          */
         public static function get_animations()
+        {
+        }
+        public static function get_default_animations(): array
+        {
+        }
+        public static function get_assets($setting)
         {
         }
     }
@@ -4374,6 +4339,9 @@ namespace Elementor {
         public function get_type()
         {
         }
+        public function on_export($settings)
+        {
+        }
         /**
          * Import gallery images.
          *
@@ -4383,7 +4351,7 @@ namespace Elementor {
          * @since 1.0.0
          * @access public
          *
-         * @param array $settings Control settings
+         * @param array $settings Control settings.
          *
          * @return array Control settings.
          */
@@ -4433,6 +4401,53 @@ namespace Elementor {
         }
     }
     /**
+     * Elementor gap control.
+     *
+     * A base control for creating a gap control. Displays input fields for two values,
+     * row/column, height/width and the option to link them together.
+     *
+     * @since 3.13.0
+     */
+    class Control_Gaps extends \Elementor\Control_Dimensions
+    {
+        /**
+         * Get gap control type.
+         *
+         * Retrieve the control type, in this case `gap`.
+         *
+         * @since 3.13.0
+         * @access public
+         *
+         * @return string Control type.
+         */
+        public function get_type()
+        {
+        }
+        /**
+         * Get gap control default values.
+         *
+         * Retrieve the default value of the gap control. Used to return the default
+         * values while initializing the gap control.
+         *
+         * @since 3.13.0
+         * @access public
+         *
+         * @return array Control default value.
+         */
+        public function get_default_value()
+        {
+        }
+        public function get_singular_name()
+        {
+        }
+        protected function get_dimensions()
+        {
+        }
+        public function get_value($control, $settings)
+        {
+        }
+    }
+    /**
      * Group control interface.
      *
      * An interface for Elementor group control.
@@ -4463,28 +4478,6 @@ namespace Elementor {
     abstract class Group_Control_Base implements \Elementor\Group_Control_Interface
     {
         /**
-         * Arguments.
-         *
-         * Holds all the group control arguments.
-         *
-         * @access private
-         *
-         * @var array Group control arguments.
-         */
-        private $args = [];
-        /**
-         * Options.
-         *
-         * Holds all the group control options.
-         *
-         * Currently supports only the popover options.
-         *
-         * @access private
-         *
-         * @var array Group control options.
-         */
-        private $options;
-        /**
          * Get options.
          *
          * Retrieve group control options. If options are not set, it will initialize default options.
@@ -4498,7 +4491,7 @@ namespace Elementor {
          *               return an array of all the options. If single option specified, it will
          *               return the option value or `null` if option does not exists.
          */
-        public final function get_options($option = null)
+        final public function get_options($option = null)
         {
         }
         /**
@@ -4514,7 +4507,7 @@ namespace Elementor {
          * @param array          $options   Optional. The element options. Default is
          *                                  an empty array.
          */
-        public final function add_controls(\Elementor\Controls_Stack $element, array $user_args, array $options = [])
+        final public function add_controls(\Elementor\Controls_Stack $element, array $user_args, array $options = [])
         {
         }
         /**
@@ -4527,7 +4520,7 @@ namespace Elementor {
          *
          * @return array Group control arguments.
          */
-        public final function get_args()
+        final public function get_args()
         {
         }
         /**
@@ -4540,7 +4533,7 @@ namespace Elementor {
          *
          * @return array Control fields.
          */
-        public final function get_fields()
+        final public function get_fields()
         {
         }
         /**
@@ -4578,7 +4571,7 @@ namespace Elementor {
          * @since 1.2.2
          * @access protected
          */
-        protected abstract function init_fields();
+        abstract protected function init_fields();
         /**
          * Get default options.
          *
@@ -4653,17 +4646,6 @@ namespace Elementor {
         {
         }
         /**
-         * Init options.
-         *
-         * Initializing group control options.
-         *
-         * @since 1.9.0
-         * @access private
-         */
-        private function init_options()
-        {
-        }
-        /**
          * Init arguments.
          *
          * Initializing group control base class.
@@ -4674,74 +4656,6 @@ namespace Elementor {
          * @param array $args Group control settings value.
          */
         protected function init_args($args)
-        {
-        }
-        /**
-         * Get default arguments.
-         *
-         * Retrieve the default arguments of the group control. Used to return the
-         * default arguments while initializing the group control.
-         *
-         * @since 1.2.2
-         * @access private
-         *
-         * @return array Control default arguments.
-         */
-        private function get_default_args()
-        {
-        }
-        /**
-         * Add condition prefix.
-         *
-         * Used to add the group prefix to controls with conditions, to
-         * distinguish them from other controls with the same name.
-         *
-         * This way Elementor can apply condition logic to a specific control in a
-         * group control.
-         *
-         * @since 1.2.0
-         * @access private
-         *
-         * @param array $field Group control field.
-         *
-         * @return array Group control field.
-         */
-        private function add_condition_prefix($field)
-        {
-        }
-        private function add_conditions_prefix($conditions)
-        {
-        }
-        /**
-         * Handle selectors.
-         *
-         * Used to process the CSS selector of group control fields. When using
-         * group control, Elementor needs to apply the selector to different fields.
-         * This method handles the process.
-         *
-         * In addition, it handles selector values from other fields and process the
-         * css.
-         *
-         * @since 1.2.2
-         * @access private
-         *
-         * @param array $selectors An array of selectors to process.
-         *
-         * @return array Processed selectors.
-         */
-        private function handle_selectors($selectors)
-        {
-        }
-        /**
-         * Start popover.
-         *
-         * Starts a group controls popover.
-         *
-         * @since 1.9.1
-         * @access private
-         * @param Controls_Stack $element Element.
-         */
-        private function start_popover(\Elementor\Controls_Stack $element)
         {
         }
     }
@@ -4768,18 +4682,6 @@ namespace Elementor {
          */
         protected static $fields;
         /**
-         * Background Types.
-         *
-         * Holds all the available background types.
-         *
-         * @since 1.2.2
-         * @access private
-         * @static
-         *
-         * @var array
-         */
-        private static $background_types;
-        /**
          * Get background control type.
          *
          * Retrieve the control type, in this case `background`.
@@ -4805,20 +4707,6 @@ namespace Elementor {
          * @return array Available background types.
          */
         public static function get_background_types()
-        {
-        }
-        /**
-         * Get Default background types.
-         *
-         * Retrieve background control initial types.
-         *
-         * @since 2.0.0
-         * @access private
-         * @static
-         *
-         * @return array Default background types.
-         */
-        private static function get_default_background_types()
         {
         }
         /**
@@ -5040,7 +4928,7 @@ namespace Elementor {
          * @since 2.1.0
          * @access protected
          *
-         * @param array $fields CSS filter control fields.
+         * @var array $fields CSS filter control fields.
          *
          * @return array Processed fields.
          */
@@ -5083,6 +4971,51 @@ namespace Elementor {
          *
          * @return array Default CSS filter control options.
          */
+        protected function get_default_options()
+        {
+        }
+    }
+    class Group_Control_Flex_Container extends \Elementor\Group_Control_Base
+    {
+        protected static $fields;
+        public static function get_type()
+        {
+        }
+        protected function init_fields()
+        {
+        }
+        protected function get_default_options()
+        {
+        }
+    }
+    class Group_Control_Flex_Item extends \Elementor\Group_Control_Base
+    {
+        protected static $fields;
+        public static function get_type()
+        {
+        }
+        protected function init_fields()
+        {
+        }
+        protected function get_default_options()
+        {
+        }
+    }
+    class Group_Control_Grid_Container extends \Elementor\Group_Control_Base
+    {
+        protected static $fields;
+        public static function get_type()
+        {
+        }
+        protected function init_fields()
+        {
+        }
+        protected function get_responsive_unit_defaults()
+        {
+        }
+        protected function get_responsive_autoflow_defaults()
+        {
+        }
         protected function get_default_options()
         {
         }
@@ -5150,6 +5083,24 @@ namespace Elementor {
          * @return string Image HTML.
          */
         public static function get_attachment_image_html($settings, $image_size_key = 'image', $image_key = null)
+        {
+        }
+        /**
+         * Safe print attachment image HTML.
+         *
+         * @uses get_attachment_image_html.
+         *
+         * @access public
+         * @static
+         *
+         * @param array  $settings       Control settings.
+         * @param string $image_size_key Optional. Settings key for image size.
+         *                               Default is `image`.
+         * @param string $image_key      Optional. Settings key for image. Default
+         *                               is null. If not defined uses image size key
+         *                               as the image key.
+         */
+        public static function print_attachment_image_html(array $settings, $image_size_key = 'image', $image_key = null)
         {
         }
         /**
@@ -5224,19 +5175,6 @@ namespace Elementor {
          * @return array Processed fields.
          */
         protected function prepare_fields($fields)
-        {
-        }
-        /**
-         * Get image sizes.
-         *
-         * Retrieve available image sizes after filtering `include` and `exclude` arguments.
-         *
-         * @since 2.0.0
-         * @access private
-         *
-         * @return array Filtered image sizes.
-         */
-        private function get_image_sizes()
         {
         }
         /**
@@ -5320,6 +5258,70 @@ namespace Elementor {
         }
     }
     /**
+     * Elementor text stroke control.
+     *
+     * A group control for creating a stroke effect on text. Displays input fields to define
+     * the text stroke and color stroke.
+     *
+     * @since 3.5.0
+     */
+    class Group_Control_Text_Stroke extends \Elementor\Group_Control_Base
+    {
+        /**
+         * Fields.
+         *
+         * Holds all the text stroke control fields.
+         *
+         * @since 3.5.0
+         * @access protected
+         * @static
+         *
+         * @var array Text Stroke control fields.
+         */
+        protected static $fields;
+        /**
+         * Get text stroke control type.
+         *
+         * Retrieve the control type, in this case `text-stroke`.
+         *
+         * @since 3.5.0
+         * @access public
+         * @static
+         *
+         * @return string Control type.
+         */
+        public static function get_type()
+        {
+        }
+        /**
+         * Init fields.
+         *
+         * Initialize text stroke control fields.
+         *
+         * @since 3.5.0
+         * @access protected
+         *
+         * @return array Control fields.
+         */
+        protected function init_fields()
+        {
+        }
+        /**
+         * Get default options.
+         *
+         * Retrieve the default options of the text stroke control. Used to return the
+         * default options while initializing the text stroke control.
+         *
+         * @since 3.5.0
+         * @access protected
+         *
+         * @return array Default text stroke control options.
+         */
+        protected function get_default_options()
+        {
+        }
+    }
+    /**
      * Elementor typography control.
      *
      * A base control for creating typography control. Displays input fields to define
@@ -5342,19 +5344,6 @@ namespace Elementor {
          * @var array Typography control fields.
          */
         protected static $fields;
-        /**
-         * Scheme fields keys.
-         *
-         * Holds all the typography control scheme fields keys.
-         * Default is an array containing `font_family` and `font_weight`.
-         *
-         * @since 1.0.0
-         * @access private
-         * @static
-         *
-         * @var array Typography control scheme fields keys.
-         */
-        private static $_scheme_fields_keys = ['font_family', 'font_weight'];
         /**
          * Get scheme fields keys.
          *
@@ -5394,6 +5383,9 @@ namespace Elementor {
          * @return array Control fields.
          */
         protected function init_fields()
+        {
+        }
+        public static function get_font_variable_ranges()
         {
         }
         /**
@@ -5550,7 +5542,7 @@ namespace Elementor {
          *
          * @var array
          */
-        private static $_animations;
+        protected static $_animations;
         /**
          * Get hover animation control type.
          *
@@ -5576,6 +5568,9 @@ namespace Elementor {
          * @return array Available hover animation.
          */
         public static function get_animations()
+        {
+        }
+        public static function get_default_animations(): array
         {
         }
         /**
@@ -5605,6 +5600,9 @@ namespace Elementor {
         protected function get_default_settings()
         {
         }
+        public static function get_assets($setting)
+        {
+        }
     }
     /**
      * Elementor icon control.
@@ -5614,6 +5612,7 @@ namespace Elementor {
      * list of icons.
      *
      * @since 1.0.0
+     * @deprecated 2.6.0 Use `Control_Icons` class instead.
      */
     class Control_Icon extends \Elementor\Base_Data_Control
     {
@@ -5623,6 +5622,7 @@ namespace Elementor {
          * Retrieve the control type, in this case `icon`.
          *
          * @since 1.0.0
+         * @deprecated 2.6.0 Use `Control_Icons` class instead.
          * @access public
          *
          * @return string Control type.
@@ -5636,6 +5636,7 @@ namespace Elementor {
          * Retrieve all the available icons.
          *
          * @since 1.0.0
+         * @deprecated 2.6.0 Use `Control_Icons` class instead.
          * @access public
          * @static
          *
@@ -5651,6 +5652,7 @@ namespace Elementor {
          * settings while initializing the icons control.
          *
          * @since 1.0.0
+         * @deprecated 2.6.0 Use `Control_Icons` class instead.
          * @access protected
          *
          * @return array Control default settings.
@@ -5666,6 +5668,7 @@ namespace Elementor {
          * object.
          *
          * @since 1.0.0
+         * @deprecated 2.6.0 Use `Control_Icons` class instead.
          * @access public
          */
         public function content_template()
@@ -5742,6 +5745,13 @@ namespace Elementor {
         protected function get_default_settings()
         {
         }
+        /**
+         * Support SVG Import
+         *
+         * @param array $mimes
+         * @return array
+         * @deprecated 3.5.0
+         */
         public function support_svg_import($mimes)
         {
         }
@@ -5813,19 +5823,6 @@ namespace Elementor {
         public function content_template()
         {
         }
-        /**
-         * Image editor support.
-         *
-         * Used to determine whether the editor supports a given image mime-type.
-         *
-         * @since 2.0.0
-         * @access private
-         *
-         * @return bool Whether the editor supports the given mime-type.
-         */
-        private function is_image_editor_supports()
-        {
-        }
     }
     /**
      * Elementor media control.
@@ -5864,6 +5861,9 @@ namespace Elementor {
         public function get_default_value()
         {
         }
+        public function on_export($settings)
+        {
+        }
         /**
          * Import media images.
          *
@@ -5873,11 +5873,25 @@ namespace Elementor {
          * @since 1.0.0
          * @access public
          *
-         * @param array $settings Control settings
+         * @param array $settings Control settings.
          *
          * @return array Control settings.
          */
         public function on_import($settings)
+        {
+        }
+        /**
+         * Support SVG and JSON Import
+         *
+         * Called by the 'upload_mimes' filter. Adds SVG and JSON mime types to the list of WordPress' allowed mime types.
+         *
+         * @since 3.4.6
+         * @deprecated 3.5.0
+         *
+         * @param mixed $mimes
+         * @return mixed
+         */
+        public function support_svg_and_json_import($mimes)
         {
         }
         /**
@@ -5951,6 +5965,62 @@ namespace Elementor {
         public static function get_image_alt($instance)
         {
         }
+        public function get_style_value($css_property, $control_value, array $control_data)
+        {
+        }
+        public static function sanitise_text($text)
+        {
+        }
+    }
+    /**
+     * Elementor Notice control.
+     *
+     * A base control specific for creating Notices in the Editor panels.
+     *
+     * @since 3.19.0
+     */
+    class Control_Notice extends \Elementor\Base_UI_Control
+    {
+        /**
+         * Get notice control type.
+         *
+         * Retrieve the control type, in this case `notice`.
+         *
+         * @since 3.19.0
+         * @access public
+         *
+         * @return string Control type.
+         */
+        public function get_type()
+        {
+        }
+        /**
+         * Render notice control output in the editor.
+         *
+         * Used to generate the control HTML in the editor using Underscore JS
+         * template. The variables for the class are available using `data` JS
+         * object.
+         *
+         * @since 3.19.0
+         * @access public
+         */
+        public function content_template()
+        {
+        }
+        /**
+         * Get notice control default settings.
+         *
+         * Retrieve the default settings of the notice control. Used to return the
+         * default settings while initializing the notice control.
+         *
+         * @since 3.19.0
+         * @access protected
+         *
+         * @return array Control default settings.
+         */
+        protected function get_default_settings()
+        {
+        }
     }
     /**
      * Elementor number control.
@@ -5999,6 +6069,12 @@ namespace Elementor {
          * @access public
          */
         public function content_template()
+        {
+        }
+        public function get_value($control, $settings)
+        {
+        }
+        public function get_style_value($css_property, $control_value, array $control_data)
         {
         }
     }
@@ -6106,6 +6182,17 @@ namespace Elementor {
         }
     }
     /**
+     * Elementor has validation interface.
+     *
+     * @param array $control_data The value to validate.
+     * @return bool True on valid, throws an exception on error.
+     * @throws \Exception If validation fails.
+     */
+    interface Has_Validation
+    {
+        public function validate(array $control_data): bool;
+    }
+    /**
      * Elementor repeater control.
      *
      * A base control for creating repeater control. Repeater control allows you to
@@ -6117,7 +6204,7 @@ namespace Elementor {
      *
      * @since 1.0.0
      */
-    class Control_Repeater extends \Elementor\Base_Data_Control
+    class Control_Repeater extends \Elementor\Base_Data_Control implements \Elementor\Has_Validation
     {
         /**
          * Get repeater control type.
@@ -6168,8 +6255,8 @@ namespace Elementor {
          * @since 1.0.0
          * @access public
          *
-         * @param array $control  Control
-         * @param array $settings Controls_Stack settings
+         * @param array $control  Control.
+         * @param array $settings Controls_Stack settings.
          *
          * @return mixed Control values.
          */
@@ -6204,6 +6291,9 @@ namespace Elementor {
          * @access public
          */
         public function content_template()
+        {
+        }
+        public function validate(array $control_data): bool
         {
         }
     }
@@ -6244,20 +6334,6 @@ namespace Elementor {
          * @access public
          */
         public function content_template()
-        {
-        }
-        /**
-         * Get repeater control default settings.
-         *
-         * Retrieve the default settings of the repeater control. Used to return the
-         * default settings while initializing the repeater control.
-         *
-         * @since 1.0.0
-         * @access protected
-         *
-         * @return array Control default settings.
-         */
-        protected function get_default_settings()
         {
         }
     }
@@ -6574,20 +6650,6 @@ namespace Elementor {
         public function content_template()
         {
         }
-        /**
-         * Get tab control default settings.
-         *
-         * Retrieve the default settings of the tab control. Used to return the
-         * default settings while initializing the tab control.
-         *
-         * @since 1.0.0
-         * @access protected
-         *
-         * @return array Control default settings.
-         */
-        protected function get_default_settings()
-        {
-        }
     }
     /**
      * Elementor tabs control.
@@ -6626,20 +6688,6 @@ namespace Elementor {
          * @access public
          */
         public function content_template()
-        {
-        }
-        /**
-         * Get tabs control default settings.
-         *
-         * Retrieve the default settings of the tabs control. Used to return the
-         * default settings while initializing the tabs control.
-         *
-         * @since 1.0.0
-         * @access protected
-         *
-         * @return array Control default settings.
-         */
-        protected function get_default_settings()
         {
         }
     }
@@ -6874,6 +6922,25 @@ namespace Elementor {
         }
     }
     /**
+     * Elementor Visual Choice control.
+     *
+     * This control extends the base Choose control allowing the user to choose between options represented by SVG or Image.
+     *
+     * @since 3.28.0
+     */
+    class Control_Visual_Choice extends \Elementor\Base_Data_Control
+    {
+        public function get_type()
+        {
+        }
+        public function content_template()
+        {
+        }
+        protected function get_default_settings()
+        {
+        }
+    }
+    /**
      * Elementor WordPress widget control.
      *
      * A base control for creating WordPress widget control. Displays native
@@ -6992,31 +7059,31 @@ namespace Elementor {
         /**
          * Post publish status.
          *
-         * @deprecated 3.1.0 Use `Document::STATUS_PUBLISH` instead
+         * @deprecated 3.1.0 Use `Document::STATUS_PUBLISH` const instead.
          */
         const STATUS_PUBLISH = \Elementor\Core\Base\Document::STATUS_PUBLISH;
         /**
          * Post draft status.
          *
-         * @deprecated 3.1.0 Use `Document::STATUS_DRAFT` instead
+         * @deprecated 3.1.0 Use `Document::STATUS_DRAFT` const instead.
          */
         const STATUS_DRAFT = \Elementor\Core\Base\Document::STATUS_DRAFT;
         /**
          * Post private status.
          *
-         * @deprecated 3.1.0 Use `Document::STATUS_PRIVATE` instead
+         * @deprecated 3.1.0 Use `Document::STATUS_PRIVATE` const instead.
          */
         const STATUS_PRIVATE = \Elementor\Core\Base\Document::STATUS_PRIVATE;
         /**
          * Post autosave status.
          *
-         * @deprecated 3.1.0 Use `Document::STATUS_AUTOSAVE` instead
+         * @deprecated 3.1.0 Use `Document::STATUS_AUTOSAVE` const instead.
          */
         const STATUS_AUTOSAVE = \Elementor\Core\Base\Document::STATUS_AUTOSAVE;
         /**
          * Post pending status.
          *
-         * @deprecated 3.1.0 Use `Document::STATUS_PENDING` instead
+         * @deprecated 3.1.0 Use `Document::STATUS_PENDING` const instead.
          */
         const STATUS_PENDING = \Elementor\Core\Base\Document::STATUS_PENDING;
         /**
@@ -7047,11 +7114,11 @@ namespace Elementor {
          * Retrieve editor data from the database.
          *
          * @since 1.0.0
-         * @deprecated 3.1.0 Use `Plugin::$instance->documents->get( $post_id )->get_elements_raw_data( null, true )` OR `Plugin::$instance->documents->get_doc_or_auto_save( $post_id )->get_elements_raw_data( null, true )` instead
+         * @deprecated 3.1.0 Use `Plugin::$instance->documents->get( $post_id )->get_elements_raw_data( null, true )` OR `Plugin::$instance->documents->get_doc_or_auto_save( $post_id )->get_elements_raw_data( null, true )` instead.
          * @access public
          *
-         * @param int     $post_id           Post ID.
-         * @param string  $status            Optional. Post status. Default is `publish`.
+         * @param int    $post_id           Post ID.
+         * @param string $status            Optional. Post status. Default is `publish`.
          *
          * @return array Editor data.
          */
@@ -7080,7 +7147,7 @@ namespace Elementor {
          * Set whether the page is using Elementor or not.
          *
          * @since 1.5.0
-         * @deprecated 3.1.0 Use `Plugin::$instance->documents->get( $post_id )->set_is_build_with_elementor( $is_elementor )` instead
+         * @deprecated 3.1.0 Use `Plugin::$instance->documents->get( $post_id )->set_is_build_with_elementor( $is_elementor )` instead.
          * @access public
          *
          * @param int  $post_id      Post ID.
@@ -7088,20 +7155,6 @@ namespace Elementor {
          *                           Default is true.
          */
         public function set_is_elementor_page($post_id, $is_elementor = true)
-        {
-        }
-        /**
-         * Render element plain content.
-         *
-         * When saving data in the editor, this method renders recursively the plain
-         * content containing only the content and the HTML. No CSS data.
-         *
-         * @since 2.0.0
-         * @access private
-         *
-         * @param array $element_data Element data.
-         */
-        private function render_element_plain_content($element_data)
         {
         }
         /**
@@ -7129,11 +7182,14 @@ namespace Elementor {
          *
          * @param array    $data_container Any type of elementor data.
          * @param callable $callback       A function to iterate data by.
-         * @param array    $args           Array of args pointers for passing parameters in & out of the callback
+         * @param array    $args           Array of args pointers for passing parameters in & out of the callback.
          *
          * @return mixed Iterated data.
          */
         public function iterate_data($data_container, $callback, $args = [])
+        {
+        }
+        public static function iterate_elementor_documents($callback, $batch_size = 100)
         {
         }
         /**
@@ -7174,6 +7230,7 @@ namespace Elementor {
          * Check whether the post was built with Elementor.
          *
          * @since 1.0.10
+         * @deprecated 3.2.0 Use `Plugin::$instance->documents->get( $post_id )->is_built_with_elementor()` instead.
          * @access public
          *
          * @param int $post_id Post ID.
@@ -7264,6 +7321,26 @@ namespace Elementor {
         {
         }
     }
+}
+namespace Elementor\Includes {
+    class EditorAssetsAPI
+    {
+        protected array $config;
+        const ASSETS_DATA_TRANSIENT_KEY = 'ASSETS_DATA_TRANSIENT_KEY';
+        const ASSETS_DATA_URL = 'ASSETS_DATA_URL';
+        const ASSETS_DATA_KEY = 'ASSETS_DATA_KEY';
+        public function __construct(array $config)
+        {
+        }
+        public function config($key): string
+        {
+        }
+        public function get_assets_data($force_request = false): array
+        {
+        }
+    }
+}
+namespace Elementor {
     /**
      * Elementor column element.
      *
@@ -7325,6 +7402,9 @@ namespace Elementor {
          * @return string Column icon.
          */
         public function get_icon()
+        {
+        }
+        protected function is_dynamic_content(): bool
         {
         }
         /**
@@ -7409,25 +7489,273 @@ namespace Elementor {
          *
          * @param array $element_data Element ID.
          *
-         * @return Element_Base Column default child type.
+         * @return Element_Base|false Column default child type.
+         */
+        protected function _get_default_child_type(array $element_data)
+        {
+        }
+    }
+}
+namespace Elementor\Includes\Elements {
+    class Container extends \Elementor\Element_Base
+    {
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
+         * Container constructor.
+         *
+         * @param array      $data
+         * @param array|null $args
+         *
+         * @return void
+         */
+        public function __construct(array $data = [], ?array $args = null)
+        {
+        }
+        /**
+         * Get the element type.
+         *
+         * @return string
+         */
+        public static function get_type()
+        {
+        }
+        /**
+         * Get the element name.
+         *
+         * @return string
+         */
+        public function get_name()
+        {
+        }
+        /**
+         * Get the element display name.
+         *
+         * @return string
+         */
+        public function get_title()
+        {
+        }
+        /**
+         * Get the element display icon.
+         *
+         * @return string
+         */
+        public function get_icon()
+        {
+        }
+        public function get_keywords()
+        {
+        }
+        public function get_panel_presets()
+        {
+        }
+        /**
+         * Override the render attributes to add a custom wrapper class.
+         *
+         * @return void
+         */
+        protected function add_render_attributes()
+        {
+        }
+        /**
+         * Override the initial element config to display the Container in the panel.
+         *
+         * @return array
+         */
+        protected function get_initial_config()
+        {
+        }
+        /**
+         * Render the element JS template.
+         *
+         * @return void
+         */
+        protected function content_template()
+        {
+        }
+        /**
+         * Render the video background markup.
+         *
+         * @return void
+         */
+        protected function render_video_background()
+        {
+        }
+        /**
+         * Render the Container's shape divider.
+         * TODO: Copied from `section.php`.
+         *
+         * Used to generate the shape dividers HTML.
+         *
+         * @param string $side - Shape divider side, used to set the shape key.
+         *
+         * @return void
+         */
+        protected function render_shape_divider($side)
+        {
+        }
+        /**
+         * Print safe HTML tag for the element based on the element settings.
+         *
+         * @return void
+         */
+        protected function print_html_tag()
+        {
+        }
+        /**
+         * Before rendering the container content. (Print the opening tag, etc.)
+         *
+         * @return void
+         */
+        public function before_render()
+        {
+        }
+        /**
+         * After rendering the Container content. (Print the closing tag, etc.)
+         *
+         * @return void
+         */
+        public function after_render()
+        {
+        }
+        protected function is_boxed_container(array $settings)
+        {
+        }
+        /**
+         * Override the default child type to allow widgets & containers as children.
+         *
+         * @param array $element_data
+         *
+         * @return \Elementor\Element_Base|\Elementor\Widget_Base|null
          */
         protected function _get_default_child_type(array $element_data)
         {
         }
         /**
-         * Get HTML tag.
+         * Register the Container's layout controls.
          *
-         * Retrieve the column element HTML tag.
-         *
-         * @since 1.5.3
-         * @access private
-         *
-         * @return string Column HTML tag.
+         * @return void
          */
-        private function get_html_tag()
+        protected function register_container_layout_controls()
+        {
+        }
+        /**
+         * Register the Container's items layout controls.
+         *
+         * @return void
+         */
+        protected function register_items_layout_controls()
+        {
+        }
+        /**
+         * Register the Container's layout tab.
+         *
+         * @return void
+         */
+        protected function register_layout_tab()
+        {
+        }
+        /**
+         * Register the Container's background controls.
+         *
+         * @return void
+         */
+        protected function register_background_controls()
+        {
+        }
+        /**
+         * Register the Container's background overlay controls.
+         *
+         * @return void
+         */
+        protected function register_background_overlay_controls()
+        {
+        }
+        /**
+         * Register the Container's border controls.
+         *
+         * @return void
+         */
+        protected function register_border_controls()
+        {
+        }
+        /**
+         * Register the Container's shape dividers controls.
+         * TODO: Copied from `section.php`.
+         *
+         * @return void
+         */
+        protected function register_shape_dividers_controls()
+        {
+        }
+        /**
+         * Register the Container's style tab.
+         *
+         * @return void
+         */
+        protected function register_style_tab()
+        {
+        }
+        /**
+         * Register the Container's advanced style controls.
+         *
+         * @return void
+         */
+        protected function register_advanced_controls()
+        {
+        }
+        /**
+         * Register the Container's motion effects controls.
+         *
+         * @return void
+         */
+        protected function register_motion_effects_controls()
+        {
+        }
+        /**
+         * Register the Container's responsive controls.
+         *
+         * @return void
+         */
+        protected function register_responsive_controls()
+        {
+        }
+        /**
+         * Register the Container's advanced tab.
+         *
+         * @return void
+         */
+        protected function register_advanced_tab()
+        {
+        }
+        protected function hook_sticky_notice_into_transform_section()
+        {
+        }
+        /**
+         * Register the Container's controls.
+         *
+         * @return void
+         */
+        protected function register_controls()
+        {
+        }
+        public function on_import($element)
+        {
+        }
+        /**
+         * Convert slider to gaps control for the 3.16 upgrade script
+         *
+         * @param array $element
+         * @return array
+         */
+        public static function slider_to_gaps_converter($element)
         {
         }
     }
+}
+namespace Elementor {
     /**
      * Elementor repeater element.
      *
@@ -7438,18 +7766,6 @@ namespace Elementor {
     class Repeater extends \Elementor\Element_Base
     {
         /**
-         * Repeater counter.
-         *
-         * Holds the Repeater counter data. Default is `0`.
-         *
-         * @since 1.0.0
-         * @access private
-         * @static
-         *
-         * @var int Repeater counter.
-         */
-        private static $counter = 0;
-        /**
          * Repeater constructor.
          *
          * Initializing Elementor repeater element.
@@ -7459,9 +7775,8 @@ namespace Elementor {
          *
          * @param array      $data Optional. Element data. Default is an empty array.
          * @param array|null $args Optional. Element default arguments. Default is null.
-         *
          */
-        public function __construct(array $data = [], array $args = null)
+        public function __construct(array $data = [], ?array $args = null)
         {
         }
         /**
@@ -7517,7 +7832,7 @@ namespace Elementor {
          * Retrieve the fields from the current repeater control.
          *
          * @since 1.5.0
-         * @deprecated 2.1.0 Use `Repeater::get_controls()` instead.
+         * @deprecated 2.1.0 Use `get_controls()` method instead.
          * @access public
          *
          * @return array Repeater fields.
@@ -7556,25 +7871,6 @@ namespace Elementor {
      */
     class Element_Section extends \Elementor\Element_Base
     {
-        /**
-         * Section predefined columns presets.
-         *
-         * Holds the predefined columns width for each columns count available by
-         * default by Elementor. Default is an empty array.
-         *
-         * Note that when the user creates a section he can define custom sizes for
-         * the columns. But Elementor sets default values for predefined columns.
-         *
-         * For example two columns 50% width each one, or three columns 33.33% each
-         * one. This property hold the data for those preset values.
-         *
-         * @since 1.0.0
-         * @access private
-         * @static
-         *
-         * @var array Section presets.
-         */
-        private static $presets = [];
         /**
          * Get element type.
          *
@@ -7626,6 +7922,9 @@ namespace Elementor {
          * @return string Section icon.
          */
         public function get_icon()
+        {
+        }
+        protected function is_dynamic_content(): bool
         {
         }
         /**
@@ -7759,7 +8058,7 @@ namespace Elementor {
          *
          * @return string Section HTML tag.
          */
-        private function get_html_tag()
+        protected function get_html_tag()
         {
         }
         /**
@@ -7772,7 +8071,7 @@ namespace Elementor {
          *
          * @param string $side Shape divider side, used to set the shape key.
          */
-        private function print_shape_divider($side)
+        protected function print_shape_divider($side)
         {
         }
     }
@@ -7781,36 +8080,12 @@ namespace Elementor {
      *
      * Elementor embed handler class is responsible for Elementor embed functionality.
      * The class holds the supported providers with their embed patters, and handles
-     * their custom properties to create custom HTML with the embeded content.
+     * their custom properties to create custom HTML with the embedded content.
      *
      * @since 1.5.0
      */
     class Embed
     {
-        /**
-         * Provider match masks.
-         *
-         * Holds a list of supported providers with their URL structure in a regex format.
-         *
-         * @since 1.5.0
-         * @access private
-         * @static
-         *
-         * @var array Provider URL structure regex.
-         */
-        private static $provider_match_masks = ['youtube' => '/^.*(?:youtu\\.be\\/|youtube(?:-nocookie)?\\.com\\/(?:(?:watch)?\\?(?:.*&)?vi?=|(?:embed|v|vi|user)\\/))([^\\?&\\"\'>]+)/', 'vimeo' => '/^.*vimeo\\.com\\/(?:[a-z]*\\/)*([‌​0-9]{6,11})[?]?.*/', 'dailymotion' => '/^.*dailymotion.com\\/(?:video|hub)\\/([^_]+)[^#]*(#video=([^_&]+))?/'];
-        /**
-         * Embed patterns.
-         *
-         * Holds a list of supported providers with their embed patters.
-         *
-         * @since 1.5.0
-         * @access private
-         * @static
-         *
-         * @var array Embed patters.
-         */
-        private static $embed_patterns = ['youtube' => 'https://www.youtube{NO_COOKIE}.com/embed/{VIDEO_ID}?feature=oembed', 'vimeo' => 'https://player.vimeo.com/video/{VIDEO_ID}#t={TIME}', 'dailymotion' => 'https://dailymotion.com/embed/video/{VIDEO_ID}'];
         /**
          * Get video properties.
          *
@@ -7873,8 +8148,8 @@ namespace Elementor {
          * Get oembed data from the cache.
          * if not exists in the cache it will fetch from provider and then save to the cache.
          *
-         * @param $oembed_url
-         * @param $cached_post_id
+         * @param string $oembed_url
+         * @param string $cached_post_id
          *
          * @return array|null
          */
@@ -7884,15 +8159,14 @@ namespace Elementor {
         /**
          * Fetch oembed data from oembed provider.
          *
-         * @param $oembed_url
-         *
+         * @param string $oembed_url
          * @return array|null
          */
         public static function fetch_oembed_data($oembed_url)
         {
         }
         /**
-         * @param $oembed_url
+         * @param string          $oembed_url
          * @param null|string|int $cached_post_id
          *
          * @return string|null
@@ -7927,19 +8201,6 @@ namespace Elementor {
          * The local font name.
          */
         const LOCAL = 'local';
-        private static $fonts;
-        /**
-         * Font groups.
-         *
-         * Used to hold font types/groups.
-         *
-         * @since 1.9.4
-         * @access private
-         * @static
-         *
-         * @var null|array
-         */
-        private static $font_groups;
         /**
          * Get font Groups.
          *
@@ -7966,20 +8227,6 @@ namespace Elementor {
          * @return array Supported fonts.
          */
         public static function get_fonts()
-        {
-        }
-        /**
-         * Get Elementor native fonts.
-         *
-         * Retrieve the list of supported fonts.
-         *
-         * @since 1.9.4
-         * @access private
-         * @static
-         *
-         * @return array Supported fonts.
-         */
-        private static function get_native_fonts()
         {
         }
         /**
@@ -8014,6 +8261,15 @@ namespace Elementor {
         public static function get_fonts_by_groups($groups = [])
         {
         }
+        public static function is_google_fonts_enabled(): bool
+        {
+        }
+        public static function get_font_display_setting()
+        {
+        }
+        public static function reset_local_cache()
+        {
+        }
     }
     /**
      * Elementor frontend.
@@ -8030,15 +8286,9 @@ namespace Elementor {
          */
         const THE_CONTENT_FILTER_PRIORITY = 9;
         /**
-         * Post ID.
-         *
-         * Holds the ID of the current post.
-         *
-         * @access private
-         *
-         * @var int Post ID.
+         * The priority of the frontend enqueued styles.
          */
-        private $post_id;
+        const ENQUEUED_STYLES_PRIORITY = 20;
         /**
          * Fonts to enqueue
          *
@@ -8056,77 +8306,6 @@ namespace Elementor {
          * @var Render_Mode_Manager
          */
         public $render_mode_manager;
-        /**
-         * Registered fonts.
-         *
-         * Holds the list of enqueued fonts in the current page.
-         *
-         * @since 1.0.0
-         * @access private
-         *
-         * @var array Registered fonts. Default is an empty array.
-         */
-        private $registered_fonts = [];
-        /**
-         * Icon Fonts to enqueue
-         *
-         * Holds the list of Icon fonts that are being used in the current page.
-         *
-         * @since 2.4.0
-         * @access private
-         *
-         * @var array Used icon fonts. Default is an empty array.
-         */
-        private $icon_fonts_to_enqueue = [];
-        /**
-         * Enqueue Icon Fonts
-         *
-         * Holds the list of Icon fonts already enqueued  in the current page.
-         *
-         * @since 2.4.0
-         * @access private
-         *
-         * @var array enqueued icon fonts. Default is an empty array.
-         */
-        private $enqueued_icon_fonts = [];
-        /**
-         * Whether the page is using Elementor.
-         *
-         * Used to determine whether the current page is using Elementor.
-         *
-         * @since 1.0.0
-         * @access private
-         *
-         * @var bool Whether Elementor is being used. Default is false.
-         */
-        private $_has_elementor_in_page = false;
-        /**
-         * Whether the excerpt is being called.
-         *
-         * Used to determine whether the call to `the_content()` came from `get_the_excerpt()`.
-         *
-         * @since 1.0.0
-         * @access private
-         *
-         * @var bool Whether the excerpt is being used. Default is false.
-         */
-        private $_is_excerpt = false;
-        /**
-         * Filters removed from the content.
-         *
-         * Hold the list of filters removed from `the_content()`. Used to hold the filters that
-         * conflicted with Elementor while Elementor process the content.
-         *
-         * @since 1.0.0
-         * @access private
-         *
-         * @var array Filters removed from the content. Default is an empty array.
-         */
-        private $content_removed_filters = [];
-        /**
-         * @var string[]
-         */
-        private $body_classes = ['elementor-default'];
         /**
          * Front End constructor.
          *
@@ -8175,9 +8354,9 @@ namespace Elementor {
         /**
          * @since 2.0.12
          * @access public
-         * @param string|array $class
+         * @param string|array $class_name
          */
-        public function add_body_class($class)
+        public function add_body_class($class_name)
         {
         }
         /**
@@ -8281,6 +8460,58 @@ namespace Elementor {
         {
         }
         /**
+         * Get Frontend File URL
+         *
+         * Returns the URL for the CSS file to be loaded in the front end. If requested via the second parameter, a custom
+         * file is generated based on a passed template file name. Otherwise, the URL for the default CSS file is returned.
+         *
+         * @since 3.4.5
+         *
+         * @access public
+         *
+         * @param string  $frontend_file_name
+         * @param boolean $custom_file
+         *
+         * @return string frontend file URL
+         */
+        public function get_frontend_file_url($frontend_file_name, $custom_file, $css_subfolder = '')
+        {
+        }
+        /**
+         * Get Frontend File Path
+         *
+         * Returns the path for the CSS file to be loaded in the front end. If requested via the second parameter, a custom
+         * file is generated based on a passed template file name. Otherwise, the path for the default CSS file is returned.
+         *
+         * @since 3.5.0
+         * @access public
+         *
+         * @param string  $frontend_file_name
+         * @param boolean $custom_file
+         *
+         * @return string frontend file path
+         */
+        public function get_frontend_file_path($frontend_file_name, $custom_file)
+        {
+        }
+        /**
+         * Get Frontend File
+         *
+         * Returns a frontend file instance.
+         *
+         * @since 3.5.0
+         * @access public
+         *
+         * @param string $frontend_file_name
+         * @param string $file_prefix
+         * @param string $template_file_path
+         *
+         * @return FrontendFile
+         */
+        public function get_frontend_file($frontend_file_name, $file_prefix = 'custom-', $template_file_path = '')
+        {
+        }
+        /**
          * Elementor footer scripts and styles.
          *
          * Handle styles and scripts that are not printed in the header.
@@ -8291,6 +8522,12 @@ namespace Elementor {
          * @access public
          */
         public function wp_footer()
+        {
+        }
+        /**
+         * @return array|array[]
+         */
+        public function get_list_of_google_fonts_by_type(): array
         {
         }
         /**
@@ -8306,26 +8543,18 @@ namespace Elementor {
         public function print_fonts_links()
         {
         }
-        private function maybe_enqueue_icon_font($icon_font_type)
-        {
-        }
-        private function enqueue_icon_fonts()
+        /**
+         * @param array $fonts Stable google fonts ($google_fonts['google']).
+         * @return string
+         */
+        public function get_stable_google_fonts_url(array $fonts): string
         {
         }
         /**
-         * Print Google fonts.
-         *
-         * Enqueue all the frontend Google fonts.
-         *
-         * Fired by `wp_head` action.
-         *
-         * @since 1.0.0
-         * @access private
-         *
-         * @param array $google_fonts Optional. Google fonts to print in the frontend.
-         *                            Default is an empty array.
+         * @param array $fonts Early Access google fonts ($google_fonts['early']).
+         * @return array
          */
-        private function enqueue_google_fonts($google_fonts = [])
+        public function get_early_access_google_font_urls(array $fonts): array
         {
         }
         /**
@@ -8339,17 +8568,6 @@ namespace Elementor {
          * @param array $font Fonts to enqueue in the frontend.
          */
         public function enqueue_font($font)
-        {
-        }
-        /**
-         * Parse global CSS.
-         *
-         * Enqueue the global CSS file.
-         *
-         * @since 1.2.0
-         * @access protected
-         */
-        protected function parse_global_css_code()
         {
         }
         /**
@@ -8394,7 +8612,7 @@ namespace Elementor {
          * @since 1.0.0
          * @access public
          *
-         * @param int $post_id The post ID.
+         * @param int  $post_id The post ID.
          *
          * @param bool $with_css Optional. Whether to retrieve the content with CSS
          *                       or not. Default is false.
@@ -8489,30 +8707,9 @@ namespace Elementor {
          * Restore removed WordPress filters that conflicted with Elementor.
          *
          * @since 1.5.0
-         * @access private
+         * @access public
          */
-        private function restore_content_filters()
-        {
-        }
-        /**
-         * Process More Tag
-         *
-         * Respect the native WP (<!--more-->) tag
-         *
-         * @access private
-         * @since 2.0.4
-         *
-         * @param $content
-         *
-         * @return string
-         */
-        private function process_more_tag($content)
-        {
-        }
-        private function is_improved_assets_loading()
-        {
-        }
-        private function get_elementor_frontend_dependencies()
+        public function restore_content_filters()
         {
         }
     }
@@ -8785,13 +8982,13 @@ namespace Elementor {
          * @access public
          * @static
          *
-         * @param string $option  Option name. Expected to not be SQL-escaped.
-         * @param mixed  $default Optional. Default value to return if the option
-         *                        does not exist. Default is false.
+         * @param string $option        Option name. Expected to not be SQL-escaped.
+         * @param mixed  $default_value Optional. Default value to return if the option
+         *                              does not exist. Default is false.
          *
          * @return bool False if value was not updated and true if value was updated.
          */
-        public static function get($option, $default = false)
+        public static function get($option, $default_value = false)
         {
         }
         /**
@@ -8903,17 +9100,6 @@ namespace Elementor {
         public function __construct()
         {
         }
-        /**
-         * Print Template Description
-         *
-         * Prints the template description
-         *
-         * @since 2.2.0
-         * @access private
-         */
-        private function print_template_description()
-        {
-        }
     }
     /**
      * Elementor maintenance.
@@ -8932,11 +9118,18 @@ namespace Elementor {
          *
          * Fired by `register_activation_hook` when the plugin is activated.
          *
+         * @param bool $network_wide
          * @since 1.0.0
          * @access public
          * @static
          */
         public static function activation($network_wide)
+        {
+        }
+        public static function insert_defaults_options()
+        {
+        }
+        public static function deactivation()
         {
         }
         /**
@@ -9038,9 +9231,17 @@ namespace Elementor {
          */
         const RAW_HTML = 'raw_html';
         /**
+         * Notice control.
+         */
+        const NOTICE = 'notice';
+        /**
          * Deprecated Notice control.
          */
         const DEPRECATED_NOTICE = 'deprecated_notice';
+        /**
+         * Alert control.
+         */
+        const ALERT = 'alert';
         /**
          * Popover Toggle control.
          */
@@ -9081,6 +9282,10 @@ namespace Elementor {
          * Choose control.
          */
         const CHOOSE = 'choose';
+        /**
+         * Visual_Choice control.
+         */
+        const VISUAL_CHOICE = 'visual_choice';
         /**
          * WYSIWYG control.
          */
@@ -9154,62 +9359,9 @@ namespace Elementor {
          */
         const EXIT_ANIMATION = 'exit_animation';
         /**
-         * Controls.
-         *
-         * Holds the list of all the controls. Default is `null`.
-         *
-         * @since 1.0.0
-         * @access private
-         *
-         * @var Base_Control[]
+         * Gaps control.
          */
-        private $controls = null;
-        /**
-         * Control groups.
-         *
-         * Holds the list of all the control groups. Default is an empty array.
-         *
-         * @since 1.0.0
-         * @access private
-         *
-         * @var Group_Control_Base[]
-         */
-        private $control_groups = [];
-        /**
-         * Control stacks.
-         *
-         * Holds the list of all the control stacks. Default is an empty array.
-         *
-         * @since 1.0.0
-         * @access private
-         *
-         * @var array
-         */
-        private $stacks = [];
-        /**
-         * Tabs.
-         *
-         * Holds the list of all the tabs.
-         *
-         * @since 1.0.0
-         * @access private
-         * @static
-         *
-         * @var array
-         */
-        private static $tabs;
-        /**
-         * Init tabs.
-         *
-         * Initialize control tabs.
-         *
-         * @since 1.6.0
-         * @access private
-         * @static
-         */
-        private static function init_tabs()
-        {
-        }
+        const GAPS = 'gaps';
         /**
          * Get tabs.
          *
@@ -9246,24 +9398,6 @@ namespace Elementor {
         {
         }
         /**
-         * Register controls.
-         *
-         * This method creates a list of all the supported controls by requiring the
-         * control files and initializing each one of them.
-         *
-         * The list of supported controls includes the regular controls and the group
-         * controls.
-         *
-         * External developers can register new controls by hooking to the
-         * `elementor/controls/controls_registered` action.
-         *
-         * @since 3.1.0
-         * @access private
-         */
-        private function register_controls()
-        {
-        }
-        /**
          * Register control.
          *
          * This method adds a new control to the controls list. It adds any given
@@ -9271,6 +9405,7 @@ namespace Elementor {
          *
          * @since 1.0.0
          * @access public
+         * @deprecated 3.5.0 Use `register()` method instead.
          *
          * @param string       $control_id       Control ID.
          * @param Base_Control $control_instance Control instance, usually the
@@ -9280,18 +9415,51 @@ namespace Elementor {
         {
         }
         /**
+         * Register control.
+         *
+         * This method adds a new control to the controls list. It adds any given
+         * control to any given control instance.
+         *
+         * @since 3.5.0
+         * @access public
+         *
+         * @param Base_Control $control_instance Control instance, usually the current instance.
+         * @param string       $control_id       Control ID. Deprecated parameter.
+         *
+         * @return void
+         */
+        public function register(\Elementor\Base_Control $control_instance, $control_id = null)
+        {
+        }
+        /**
          * Unregister control.
          *
          * This method removes control from the controls list.
          *
          * @since 1.0.0
          * @access public
+         * @deprecated 3.5.0 Use `unregister()` method instead.
          *
          * @param string $control_id Control ID.
          *
          * @return bool True if the control was removed, False otherwise.
          */
         public function unregister_control($control_id)
+        {
+        }
+        /**
+         * Unregister control.
+         *
+         * This method removes control from the controls list.
+         *
+         * @since 3.5.0
+         * @access public
+         *
+         * @param string $control_id Control ID.
+         *
+         * @return bool Whether the controls has been unregistered.
+         */
+        public function unregister($control_id)
         {
         }
         /**
@@ -9415,6 +9583,17 @@ namespace Elementor {
         {
         }
         /**
+         * Remove existing stack from the stacks cache
+         *
+         * Removes the stack of a passed instance from the Controls Manager's stacks cache.
+         *
+         * @param Controls_Stack $controls_stack
+         * @return void
+         */
+        public function delete_stack(\Elementor\Controls_Stack $controls_stack)
+        {
+        }
+        /**
          * Add control to stack.
          *
          * This method adds a new control to the stack.
@@ -9441,12 +9620,32 @@ namespace Elementor {
          * @since 1.0.0
          * @access public
          *
-         * @param string $stack_id   Stack ID.
+         * @param string       $stack_id   Stack ID.
          * @param array|string $control_id The ID of the control to remove.
          *
          * @return bool|\WP_Error True if the stack was removed, False otherwise.
          */
         public function remove_control_from_stack($stack_id, $control_id)
+        {
+        }
+        /**
+         * Has Stacks Cache Been Cleared.
+         *
+         * @since 3.13.0
+         * @access public
+         * @return bool True if the CSS requires to clear the controls stack cache, False otherwise.
+         */
+        public function has_stacks_cache_been_cleared()
+        {
+        }
+        /**
+         * Clear stack.
+         * This method clears the stack.
+         *
+         * @since 3.13.0
+         * @access public
+         */
+        public function clear_stack_cache()
         {
         }
         /**
@@ -9517,7 +9716,7 @@ namespace Elementor {
          *
          * @param Controls_Stack $controls_stack  Controls stack.
          *
-         * @return null|array Stack data if it exist, `null` otherwise.
+         * @return null|array Stack data if it exists, `null` otherwise.
          */
         public function get_element_stack(\Elementor\Controls_Stack $controls_stack)
         {
@@ -9533,14 +9732,38 @@ namespace Elementor {
          * @access public
          *
          * @param Controls_Stack $controls_stack .
-         * @param string $tab
-         * @param array $additional_messages
-         *
+         * @param string         $tab
+         * @param array          $additional_messages
          */
         public function add_custom_css_controls(\Elementor\Controls_Stack $controls_stack, $tab = self::TAB_ADVANCED, $additional_messages = [])
         {
         }
+        /**
+         * Add Page Transitions controls.
+         *
+         * This method adds a new control for the "Page Transitions" feature. The Core
+         * version of elementor uses this method to display an upgrade message to
+         * Elementor Pro.
+         *
+         * @param Controls_Stack $controls_stack .
+         * @param string         $tab
+         * @param array          $additional_messages
+         *
+         * @return void
+         */
+        public function add_page_transitions_controls(\Elementor\Controls_Stack $controls_stack, $tab = self::TAB_ADVANCED, $additional_messages = [])
+        {
+        }
         public function get_teaser_template($texts)
+        {
+        }
+        /**
+         * Get Responsive Control Device Suffix
+         *
+         * @param array $control
+         * @return string $device suffix
+         */
+        public static function get_responsive_control_device_suffix(array $control): string
         {
         }
         /**
@@ -9550,12 +9773,18 @@ namespace Elementor {
          * version of elementor uses this method to display an upgrade message to
          * Elementor Pro.
          *
+         * @param Controls_Stack $controls_stack .
+         * @param string         $tab
          * @since 2.8.3
          * @access public
-         *
-         * @param Controls_Stack $controls_stack.
          */
-        public function add_custom_attributes_controls(\Elementor\Controls_Stack $controls_stack)
+        public function add_custom_attributes_controls(\Elementor\Controls_Stack $controls_stack, string $tab = self::TAB_ADVANCED)
+        {
+        }
+        public function add_display_conditions_controls(\Elementor\Controls_Stack $controls_stack)
+        {
+        }
+        public function add_motion_effects_promotion_control(\Elementor\Controls_Stack $controls_stack)
         {
         }
     }
@@ -9569,26 +9798,6 @@ namespace Elementor {
      */
     class Elements_Manager
     {
-        /**
-         * Element types.
-         *
-         * Holds the list of all the element types.
-         *
-         * @access private
-         *
-         * @var Element_Base[]
-         */
-        private $_element_types;
-        /**
-         * Element categories.
-         *
-         * Holds the list of all the element categories.
-         *
-         * @access private
-         *
-         * @var
-         */
-        private $categories;
         /**
          * Elements constructor.
          *
@@ -9616,7 +9825,7 @@ namespace Elementor {
          * @return Element_Base|null Element instance if element created, or null
          *                           otherwise.
          */
-        public function create_element_instance(array $element_data, array $element_args = [], \Elementor\Element_Base $element_type = null)
+        public function create_element_instance(array $element_data, array $element_args = [], ?\Elementor\Element_Base $element_type = null)
         {
         }
         /**
@@ -9717,39 +9926,10 @@ namespace Elementor {
         public function render_elements_content()
         {
         }
-        /**
-         * Init elements.
-         *
-         * Initialize Elementor elements by registering the supported elements.
-         * Elementor supports by default `section` element and `column` element.
-         *
-         * @since 2.0.0
-         * @access private
-         */
-        private function init_elements()
+        public function enqueue_elements_styles()
         {
         }
-        /**
-         * Init categories.
-         *
-         * Initialize the element categories.
-         *
-         * @since 1.7.12
-         * @access private
-         */
-        private function init_categories()
-        {
-        }
-        /**
-         * Require files.
-         *
-         * Require Elementor element base class and column, section and repeater
-         * elements.
-         *
-         * @since 1.0.0
-         * @access private
-         */
-        private function require_files()
+        public function enqueue_elements_scripts()
         {
         }
     }
@@ -9763,22 +9943,20 @@ namespace Elementor {
     class Icons_Manager
     {
         const NEEDS_UPDATE_OPTION = 'icon_manager_needs_update';
+        const FONT_ICON_SVG_CLASS_NAME = 'e-font-icon-svg';
+        const LOAD_FA4_SHIM_OPTION_KEY = 'elementor_load_fa4_shim';
+        const ELEMENTOR_ICONS_VERSION = '5.44.0';
         /**
-         * Tabs.
-         *
-         * Holds the list of all the tabs.
-         *
-         * @access private
-         * @static
-         * @since 2.4.0
-         * @var array
+         * @param array  $icon
+         * @param array  $attributes
+         * @param string $tag
+         * @return bool|mixed|string
          */
-        private static $tabs;
-        private static function get_needs_upgrade_option()
+        public static function try_get_icon_html($icon, $attributes = [], $tag = 'i')
         {
         }
         /**
-         * register styles
+         * Register styles
          *
          * Used to register all icon types stylesheets so they could be enqueued later by widgets
          */
@@ -9786,19 +9964,8 @@ namespace Elementor {
         {
         }
         /**
-         * Init Tabs
-         *
-         * Initiate Icon Manager Tabs.
-         *
-         * @access private
-         * @static
-         * @since 2.4.0
-         */
-        private static function init_tabs()
-        {
-        }
-        /**
          * Get Icon Manager Tabs
+         *
          * @return array
          */
         public static function get_icon_manager_tabs()
@@ -9807,25 +9974,42 @@ namespace Elementor {
         public static function enqueue_shim()
         {
         }
-        private static function get_fa_asset_url($filename, $ext_type = 'css', $add_suffix = true)
-        {
-        }
         public static function get_icon_manager_tabs_config()
         {
         }
-        private static function render_svg_icon($value)
+        /**
+         * @deprecated 3.8.0
+         */
+        public static function render_svg_symbols()
         {
         }
-        private static function render_icon_html($icon, $attributes = [], $tag = 'i')
+        public static function get_icon_svg_data($icon)
+        {
+        }
+        /**
+         * Get font awesome svg.
+         *
+         * @param $icon array [ 'value' => string, 'library' => string ]
+         *
+         * @return bool|mixed|string
+         */
+        public static function get_font_icon_svg($icon, $attributes = [])
+        {
+        }
+        public static function render_uploaded_svg_icon($value)
+        {
+        }
+        public static function render_font_icon($icon, $attributes = [], $tag = 'i')
         {
         }
         /**
          * Render Icon
          *
          * Used to render Icon for \Elementor\Controls_Manager::ICONS
-         * @param array $icon             Icon Type, Icon value
-         * @param array $attributes       Icon HTML Attributes
-         * @param string $tag             Icon HTML tag, defaults to <i>
+         *
+         * @param array  $icon             Icon Type, Icon value.
+         * @param array  $attributes       Icon HTML Attributes.
+         * @param string $tag             Icon HTML tag, defaults to <i>.
          *
          * @return mixed|string
          */
@@ -9835,7 +10019,7 @@ namespace Elementor {
         /**
          * Font Awesome 4 to font Awesome 5 Value Migration
          *
-         * used to convert string value of Icon control to array value of Icons control
+         * Used to convert string value of Icon control to array value of Icons control
          * ex: 'fa fa-star' => [ 'value' => 'fas fa-star', 'library' => 'fa-solid' ]
          *
          * @param $value
@@ -9846,34 +10030,40 @@ namespace Elementor {
         {
         }
         /**
-         * on_import_migration
-         * @param array $element        settings array
-         * @param string $old_control   old control id
-         * @param string $new_control   new control id
-         * @param bool $remove_old      boolean weather to remove old control or not
+         * On_import_migration
+         *
+         * @param array  $element        settings array.
+         * @param string $old_control   old control id.
+         * @param string $new_control   new control id.
+         * @param bool   $remove_old      boolean whether to remove old control or not.
          *
          * @return array
          */
         public static function on_import_migration(array $element, $old_control = '', $new_control = '', $remove_old = false)
         {
         }
-        /**
-         * is_migration_allowed
-         * @return bool
-         */
         public static function is_migration_allowed()
         {
         }
         /**
          * Register_Admin Settings
          *
-         * adds Font Awesome migration / update admin settings
+         * Adds Font Awesome migration / update admin settings
+         *
          * @param Settings $settings
          */
         public function register_admin_settings(\Elementor\Settings $settings)
         {
         }
         public function register_admin_tools_settings(\Elementor\Tools $settings)
+        {
+        }
+        /**
+         * Get redirect URL when upgrading font awesome.
+         *
+         * @return string
+         */
+        public function get_upgrade_redirect_url()
         {
         }
         /**
@@ -9884,6 +10074,7 @@ namespace Elementor {
         }
         /**
          * Add Update Needed Flag
+         *
          * @param array $settings
          *
          * @return array;
@@ -9898,20 +10089,6 @@ namespace Elementor {
          * @deprecated 3.1.0
          */
         public function add_admin_strings()
-        {
-        }
-        /**
-         * @since 3.0.0
-         * @deprecated 3.0.0
-         */
-        public function register_ajax_actions()
-        {
-        }
-        /**
-         * @since 3.0.0.
-         * @deprecated 3.0.0
-         */
-        public function ajax_enable_svg_uploads()
         {
         }
         /**
@@ -9971,7 +10148,7 @@ namespace Elementor {
          *
          * Used to retrieve an array of image attributes to be used for displaying an image in Elementor's Light Box module.
          *
-         * @param int $id       The ID of the image
+         * @param int $id       The ID of the image.
          *
          * @return array An array of image attributes including `title` and `description`.
          * @since 2.9.0
@@ -10002,17 +10179,6 @@ namespace Elementor {
      */
     class Skins_Manager
     {
-        /**
-         * Registered Skins.
-         *
-         * Holds the list of all the registered skins for all the widgets.
-         *
-         * @since 1.0.0
-         * @access private
-         *
-         * @var array Registered skins.
-         */
-        private $_skins = [];
         /**
          * Add new skin.
          *
@@ -10083,60 +10249,13 @@ namespace Elementor {
     class Widgets_Manager
     {
         /**
-         * Widget types.
-         *
-         * Holds the list of all the widget types.
-         *
-         * @since 1.0.0
-         * @access private
-         *
-         * @var Widget_Base[]
-         */
-        private $_widget_types = null;
-        /**
-         * Init widgets.
-         *
-         * Initialize Elementor widgets manager. Include all the the widgets files
-         * and register each Elementor and WordPress widget.
-         *
-         * @since 2.0.0
-         * @access private
-         */
-        private function init_widgets()
-        {
-        }
-        /**
-         * Register WordPress widgets.
-         *
-         * Add native WordPress widget to the list of registered widget types.
-         *
-         * Exclude the widgets that are in Elementor widgets black list. Theme and
-         * plugin authors can filter the black list.
-         *
-         * @since 2.0.0
-         * @access private
-         */
-        private function register_wp_widgets()
-        {
-        }
-        /**
-         * Require files.
-         *
-         * Require Elementor widget base class.
-         *
-         * @since 2.0.0
-         * @access private
-         */
-        private function require_files()
-        {
-        }
-        /**
          * Register widget type.
          *
          * Add a new widget type to the list of registered widget types.
          *
          * @since 1.0.0
          * @access public
+         * @deprecated 3.5.0 Use `register()` method instead.
          *
          * @param Widget_Base $widget Elementor widget.
          *
@@ -10146,18 +10265,46 @@ namespace Elementor {
         {
         }
         /**
+         * Register a new widget type.
+         *
+         * @param \Elementor\Widget_Base $widget_instance Elementor Widget.
+         *
+         * @return bool True if the widget was registered.
+         * @since 3.5.0
+         * @access public
+         */
+        public function register(\Elementor\Widget_Base $widget_instance)
+        {
+        }
+        /**
          * Unregister widget type.
          *
          * Removes widget type from the list of registered widget types.
          *
          * @since 1.0.0
          * @access public
+         * @deprecated 3.5.0 Use `unregister()` method instead.
          *
          * @param string $name Widget name.
          *
          * @return true True if the widget was unregistered, False otherwise.
          */
         public function unregister_widget_type($name)
+        {
+        }
+        /**
+         * Unregister widget type.
+         *
+         * Removes widget type from the list of registered widget types.
+         *
+         * @since 3.5.0
+         * @access public
+         *
+         * @param string $name Widget name.
+         *
+         * @return boolean Whether the widget was unregistered.
+         */
+        public function unregister($name)
         {
         }
         /**
@@ -10188,7 +10335,13 @@ namespace Elementor {
         public function get_widget_types_config()
         {
         }
+        /**
+         * @throws \Exception If current user don't have permissions to edit the post.
+         */
         public function ajax_get_widget_types_controls_config(array $data)
+        {
+        }
+        public function ajax_get_widgets_default_value_translations(array $data = [])
         {
         }
         /**
@@ -10227,6 +10380,7 @@ namespace Elementor {
          * @param array $request Ajax request.
          *
          * @return bool|string Rendered widget form.
+         * @throws \Exception If current user don't have permissions to edit the post.
          */
         public function ajax_get_wp_widget_form($request)
         {
@@ -10255,6 +10409,34 @@ namespace Elementor {
          * @return array Registered widget types with settings keys for each widget.
          */
         public function get_widgets_frontend_settings_keys()
+        {
+        }
+        /**
+         * Widgets with styles.
+         *
+         * This method returns the list of all the widgets in the `/includes/`
+         * folder that have styles.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array The names of the widgets that have styles.
+         */
+        public function widgets_with_styles(): array
+        {
+        }
+        /**
+         * Widgets with responsive styles.
+         *
+         * This method returns the list of all the widgets in the `/includes/`
+         * folder that have responsive styles.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array The names of the widgets that have responsive styles.
+         */
+        public function widgets_with_responsive_styles(): array
         {
         }
         /**
@@ -10326,6 +10508,14 @@ namespace Elementor {
         public function register_ajax_actions(\Elementor\Core\Common\Modules\Ajax\Module $ajax_manager)
         {
         }
+        /**
+         * @param string $experiment_name
+         * @param array  $classes
+         * @return void
+         */
+        public function register_promoted_active_widgets(string $experiment_name, array $classes): void
+        {
+        }
     }
     /**
      * Elementor WordPress widgets manager.
@@ -10387,6 +10577,7 @@ namespace Elementor {
      */
     class Plugin
     {
+        const ELEMENTOR_DEFAULT_POST_TYPES = ['page', 'post'];
         /**
          * Instance.
          *
@@ -10402,7 +10593,8 @@ namespace Elementor {
         /**
          * Database.
          *
-         * Holds the plugin database.
+         * Holds the plugin database handler which is responsible for communicating
+         * with the database.
          *
          * @since 1.0.0
          * @access public
@@ -10411,21 +10603,10 @@ namespace Elementor {
          */
         public $db;
         /**
-         * Ajax Manager.
-         *
-         * Holds the plugin ajax manager.
-         *
-         * @since 1.9.0
-         * @deprecated 2.3.0 Use `Plugin::$instance->common->get_component( 'ajax' )` instead
-         * @access public
-         *
-         * @var Ajax
-         */
-        public $ajax;
-        /**
          * Controls manager.
          *
-         * Holds the plugin controls manager.
+         * Holds the plugin controls manager handler is responsible for registering
+         * and initializing controls.
          *
          * @since 1.0.0
          * @access public
@@ -10445,17 +10626,6 @@ namespace Elementor {
          */
         public $documents;
         /**
-         * Schemes manager.
-         *
-         * Holds the plugin schemes manager.
-         *
-         * @since 1.0.0
-         * @access public
-         *
-         * @var Schemes_Manager
-         */
-        public $schemes_manager;
-        /**
          * Elements manager.
          *
          * Holds the plugin elements manager.
@@ -10469,7 +10639,8 @@ namespace Elementor {
         /**
          * Widgets manager.
          *
-         * Holds the plugin widgets manager.
+         * Holds the plugin widgets manager which is responsible for registering and
+         * initializing widgets.
          *
          * @since 1.0.0
          * @access public
@@ -10480,7 +10651,8 @@ namespace Elementor {
         /**
          * Revisions manager.
          *
-         * Holds the plugin revisions manager.
+         * Holds the plugin revisions manager which handles history and revisions
+         * functionality.
          *
          * @since 1.0.0
          * @access public
@@ -10491,7 +10663,8 @@ namespace Elementor {
         /**
          * Images manager.
          *
-         * Holds the plugin images manager.
+         * Holds the plugin images manager which is responsible for retrieving image
+         * details.
          *
          * @since 2.9.0
          * @access public
@@ -10502,7 +10675,8 @@ namespace Elementor {
         /**
          * Maintenance mode.
          *
-         * Holds the plugin maintenance mode.
+         * Holds the maintenance mode manager responsible for the "Maintenance Mode"
+         * and the "Coming Soon" features.
          *
          * @since 1.0.0
          * @access public
@@ -10546,12 +10720,12 @@ namespace Elementor {
         /**
          * Role Manager.
          *
-         * Holds the plugin Role Manager
+         * Holds the plugin role manager.
          *
          * @since 2.0.0
          * @access public
          *
-         * @var \Elementor\Core\RoleManager\Role_Manager
+         * @var Core\RoleManager\Role_Manager
          */
         public $role_manager;
         /**
@@ -10628,7 +10802,7 @@ namespace Elementor {
          * @since 1.0.0
          * @access public
          *
-         * @var System_Info\Main
+         * @var System_Info_Module
          */
         public $system_info;
         /**
@@ -10654,9 +10828,9 @@ namespace Elementor {
          */
         public $skins_manager;
         /**
-         * Files Manager.
+         * Files manager.
          *
-         * Holds the files manager.
+         * Holds the plugin files manager.
          *
          * @since 2.1.0
          * @access public
@@ -10665,9 +10839,9 @@ namespace Elementor {
          */
         public $files_manager;
         /**
-         * Assets Manager.
+         * Assets manager.
          *
-         * Holds the Assets manager.
+         * Holds the plugin assets manager.
          *
          * @since 2.6.0
          * @access public
@@ -10676,17 +10850,15 @@ namespace Elementor {
          */
         public $assets_manager;
         /**
-         * Files Manager.
+         * Icons Manager.
          *
-         * Holds the files manager.
+         * Holds the plugin icons manager.
          *
-         * @since 1.0.0
          * @access public
-         * @deprecated 2.1.0 Use `Plugin::$files_manager` instead
          *
-         * @var Files_Manager
+         * @var Icons_Manager
          */
-        private $posts_css_manager;
+        public $icons_manager;
         /**
          * WordPress widgets manager.
          *
@@ -10701,7 +10873,7 @@ namespace Elementor {
         /**
          * Modules manager.
          *
-         * Holds the modules manager.
+         * Holds the plugin modules manager.
          *
          * @since 1.0.0
          * @access public
@@ -10721,51 +10893,151 @@ namespace Elementor {
          */
         public $beta_testers;
         /**
-         * @var Inspector
-         * @deprecated 2.1.2 Use $inspector.
-         */
-        public $debugger;
-        /**
+         * Inspector.
+         *
+         * Holds the plugin inspector data.
+         *
+         * @since 2.1.2
+         * @access public
+         *
          * @var Inspector
          */
         public $inspector;
         /**
+         * @var Admin_Menu_Manager
+         */
+        public $admin_menu_manager;
+        /**
+         * Common functionality.
+         *
+         * Holds the plugin common functionality.
+         *
+         * @since 2.3.0
+         * @access public
+         *
          * @var CommonApp
          */
         public $common;
         /**
+         * Log manager.
+         *
+         * Holds the plugin log manager.
+         *
+         * @access public
+         *
          * @var Log_Manager
          */
         public $logger;
         /**
-         * @var Dev_Tools
-         */
-        private $dev_tools;
-        /**
+         * Upgrade manager.
+         *
+         * Holds the plugin upgrade manager.
+         *
+         * @access public
+         *
          * @var Core\Upgrade\Manager
          */
         public $upgrade;
         /**
+         * Tasks manager.
+         *
+         * Holds the plugin tasks manager.
+         *
+         * @var Core\Upgrade\Custom_Tasks_Manager
+         */
+        public $custom_tasks;
+        /**
+         * Kits manager.
+         *
+         * Holds the plugin kits manager.
+         *
+         * @access public
+         *
          * @var Core\Kits\Manager
          */
         public $kits_manager;
         /**
-         * @var \Core\Data\Manager
+         * @var \Elementor\Data\V2\Manager
          */
-        public $data_manager;
+        public $data_manager_v2;
+        /**
+         * Legacy mode.
+         *
+         * Holds the plugin legacy mode data.
+         *
+         * @access public
+         *
+         * @var array
+         */
         public $legacy_mode;
         /**
-         * @var Core\App\App
+         * App.
+         *
+         * Holds the plugin app data.
+         *
+         * @since 3.0.0
+         * @access public
+         *
+         * @var App\App
          */
         public $app;
         /**
+         * WordPress API.
+         *
+         * Holds the methods that interact with WordPress Core API.
+         *
+         * @since 3.0.0
+         * @access public
+         *
          * @var Wp_Api
          */
         public $wp;
         /**
+         * Experiments manager.
+         *
+         * Holds the plugin experiments manager.
+         *
+         * @since 3.1.0
+         * @access public
+         *
          * @var Experiments_Manager
          */
         public $experiments;
+        /**
+         * Uploads manager.
+         *
+         * Holds the plugin uploads manager responsible for handling file uploads
+         * that are not done with WordPress Media.
+         *
+         * @since 3.3.0
+         * @access public
+         *
+         * @var Uploads_Manager
+         */
+        public $uploads_manager;
+        /**
+         * Breakpoints manager.
+         *
+         * Holds the plugin breakpoints manager.
+         *
+         * @since 3.2.0
+         * @access public
+         *
+         * @var Breakpoints_Manager
+         */
+        public $breakpoints;
+        /**
+         * Assets loader.
+         *
+         * Holds the plugin assets loader responsible for conditionally enqueuing
+         * styles and script assets that were pre-enabled.
+         *
+         * @since 3.3.0
+         * @access public
+         *
+         * @var Assets_Loader
+         */
+        public $assets_loader;
         /**
          * Clone.
          *
@@ -10839,19 +11111,6 @@ namespace Elementor {
         {
         }
         /**
-         * Init components.
-         *
-         * Initialize Elementor components. Register actions, run setting manager,
-         * initialize all the components that run elementor, and if in admin page
-         * initialize admin components.
-         *
-         * @since 1.0.0
-         * @access private
-         */
-        private function init_components()
-        {
-        }
-        /**
          * @since 2.3.0
          * @access public
          */
@@ -10859,70 +11118,19 @@ namespace Elementor {
         {
         }
         /**
-         * Get Legacy Mode
-         *
-         * @since 3.0.0
-         * @deprecated 3.1.0 Use `Plugin::$instance->experiments->is_feature_active()` instead
-         *
-         * @param string $mode_name Optional. Default is null
-         *
-         * @return bool|bool[]
-         */
-        public function get_legacy_mode($mode_name = null)
-        {
-        }
-        /**
-         * Add custom post type support.
-         *
-         * Register Elementor support for all the supported post types defined by
-         * the user in the admin screen and saved as `elementor_cpt_support` option
-         * in WordPress `$wpdb->options` table.
-         *
-         * If no custom post type selected, usually in new installs, this method
-         * will return the two default post types: `page` and `post`.
-         *
-         * @since 1.0.0
-         * @access private
-         */
-        private function add_cpt_support()
-        {
-        }
-        /**
-         * Register autoloader.
-         *
-         * Elementor autoloader loads all the classes needed to run the plugin.
-         *
-         * @since 1.6.0
-         * @access private
-         */
-        private function register_autoloader()
-        {
-        }
-        /**
-         * Plugin Magic Getter
+         * Magic getter for accessing certain properties.
          *
          * @since 3.1.0
          * @access public
          *
-         * @param $property
-         * @return mixed
-         * @throws \Exception
+         * @param string $property The property name.
+         * @return mixed The property value or null if not found.
+         * @throws \Exception If trying to access a private property.
          */
         public function __get($property)
         {
         }
-        /**
-         * Plugin constructor.
-         *
-         * Initializing Elementor plugin.
-         *
-         * @since 1.0.0
-         * @access private
-         */
-        private function __construct()
-        {
-        }
-        public static final function get_title()
+        final public static function get_title()
         {
         }
     }
@@ -10937,28 +11145,9 @@ namespace Elementor {
     class Preview extends \Elementor\Core\Base\App
     {
         /**
-         * Is Preview.
-         *
-         * Holds a flag if current request is a preview.
-         * The flag is not related to a specific post or edit permissions.
-         *
-         * @since 2.9.5
-         * @access private
-         *
-         * @var bool Is Preview.
+         * The priority of the preview enqueued styles.
          */
-        private $is_preview;
-        /**
-         * Post ID.
-         *
-         * Holds the ID of the current post being previewed.
-         *
-         * @since 1.0.0
-         * @access private
-         *
-         * @var int Post ID.
-         */
-        private $post_id;
+        const ENQUEUED_STYLES_PRIORITY = 20;
         /**
          * Get module name.
          *
@@ -11042,32 +11231,6 @@ namespace Elementor {
          * @return string HTML wrapper for the builder.
          */
         public function builder_wrapper($content)
-        {
-        }
-        /**
-         * Enqueue preview styles.
-         *
-         * Registers all the preview styles and enqueues them.
-         *
-         * Fired by `wp_enqueue_scripts` action.
-         *
-         * @since 1.0.0
-         * @access private
-         */
-        private function enqueue_styles()
-        {
-        }
-        /**
-         * Enqueue preview scripts.
-         *
-         * Registers all the preview scripts and enqueues them.
-         *
-         * Fired by `wp_enqueue_scripts` action.
-         *
-         * @since 1.5.4
-         * @access private
-         */
-        private function enqueue_scripts()
         {
         }
         public function rocket_loader_filter($tag, $handle, $src)
@@ -11166,17 +11329,6 @@ namespace Elementor {
         {
         }
         /**
-         * Print inline style.
-         *
-         * Add an inline CSS to the rollback page.
-         *
-         * @since 1.5.0
-         * @access private
-         */
-        private function print_inline_style()
-        {
-        }
-        /**
          * Apply package.
          *
          * Change the plugin data when WordPress checks for updates. This method
@@ -11212,6 +11364,104 @@ namespace Elementor {
         {
         }
     }
+}
+namespace Elementor\Includes\Settings\AdminMenuItems {
+    class Admin_Menu_Item implements \Elementor\Core\Admin\Menu\Interfaces\Admin_Menu_Item_With_Page
+    {
+        public function __construct(\Elementor\Settings $settings_page)
+        {
+        }
+        public function is_visible()
+        {
+        }
+        public function get_parent_slug()
+        {
+        }
+        public function get_label()
+        {
+        }
+        public function get_page_title()
+        {
+        }
+        public function get_position()
+        {
+        }
+        public function get_capability()
+        {
+        }
+        public function render()
+        {
+        }
+    }
+    class Get_Help_Menu_Item implements \Elementor\Core\Admin\Menu\Interfaces\Admin_Menu_Item_With_Page
+    {
+        const URL = 'https://go.elementor.com/docs-admin-menu/';
+        public function is_visible()
+        {
+        }
+        public function get_parent_slug()
+        {
+        }
+        public function get_label()
+        {
+        }
+        public function get_page_title()
+        {
+        }
+        public function get_capability()
+        {
+        }
+        public function render()
+        {
+        }
+    }
+    class Getting_Started_Menu_Item implements \Elementor\Core\Admin\Menu\Interfaces\Admin_Menu_Item_With_Page
+    {
+        public function is_visible()
+        {
+        }
+        public function get_parent_slug()
+        {
+        }
+        public function get_label()
+        {
+        }
+        public function get_page_title()
+        {
+        }
+        public function get_capability()
+        {
+        }
+        public function render()
+        {
+        }
+    }
+    class Tools_Menu_Item implements \Elementor\Core\Admin\Menu\Interfaces\Admin_Menu_Item_With_Page
+    {
+        public function __construct(\Elementor\Tools $tools_page)
+        {
+        }
+        public function is_visible()
+        {
+        }
+        public function get_parent_slug()
+        {
+        }
+        public function get_label()
+        {
+        }
+        public function get_page_title()
+        {
+        }
+        public function get_capability()
+        {
+        }
+        public function render()
+        {
+        }
+    }
+}
+namespace Elementor {
     /**
      * Elementor settings controls.
      *
@@ -11237,104 +11487,6 @@ namespace Elementor {
         public static function render($field = [])
         {
         }
-        /**
-         * Render text control.
-         *
-         * Generates the final HTML for text controls.
-         *
-         * @since 2.0.0
-         * @access private
-         * @static
-         *
-         * @param array $field Field data.
-         */
-        private static function text(array $field)
-        {
-        }
-        /**
-         * Render checkbox control.
-         *
-         * Generates the final HTML for checkbox controls.
-         *
-         * @since 2.0.0
-         * @access private
-         * @static
-         *
-         * @param array $field Field data.
-         */
-        private static function checkbox(array $field)
-        {
-        }
-        /**
-         * Render checkbox list control.
-         *
-         * Generates the final HTML for checkbox list controls.
-         *
-         * @since 2.0.0
-         * @access private
-         * @static
-         *
-         * @param array $field Field data.
-         */
-        private static function checkbox_list(array $field)
-        {
-        }
-        /**
-         * Render select control.
-         *
-         * Generates the final HTML for select controls.
-         *
-         * @since 2.0.0
-         * @access private
-         * @static
-         *
-         * @param array $field Field data.
-         */
-        private static function select(array $field)
-        {
-        }
-        /**
-         * Render checkbox list control for CPT.
-         *
-         * Generates the final HTML for checkbox list controls populated with Custom Post Types.
-         *
-         * @since 2.0.0
-         * @access private
-         * @static
-         *
-         * @param array $field Field data.
-         */
-        private static function checkbox_list_cpt(array $field)
-        {
-        }
-        /**
-         * Render checkbox list control for user roles.
-         *
-         * Generates the final HTML for checkbox list controls populated with user roles.
-         *
-         * @since 2.0.0
-         * @access private
-         * @static
-         *
-         * @param array $field Field data.
-         */
-        private static function checkbox_list_roles(array $field)
-        {
-        }
-        /**
-         * Render raw HTML control.
-         *
-         * Generates the final HTML for raw HTML controls.
-         *
-         * @since 2.0.0
-         * @access private
-         * @static
-         *
-         * @param array $field Field data.
-         */
-        private static function raw_html(array $field)
-        {
-        }
     }
     /**
      * Elementor settings page.
@@ -11352,16 +11504,6 @@ namespace Elementor {
          */
         const PAGE_ID = '';
         /**
-         * Tabs.
-         *
-         * Holds the settings page tabs, sections and fields.
-         *
-         * @access private
-         *
-         * @var array
-         */
-        private $tabs;
-        /**
          * Create tabs.
          *
          * Return the settings page tabs, sections and fields.
@@ -11370,7 +11512,7 @@ namespace Elementor {
          * @access protected
          * @abstract
          */
-        protected abstract function create_tabs();
+        abstract protected function create_tabs();
         /**
          * Get settings page title.
          *
@@ -11380,7 +11522,7 @@ namespace Elementor {
          * @access protected
          * @abstract
          */
-        protected abstract function get_page_title();
+        abstract protected function get_page_title();
         /**
          * Get settings page URL.
          *
@@ -11392,7 +11534,23 @@ namespace Elementor {
          *
          * @return string Settings page URL.
          */
-        public static final function get_url()
+        final public static function get_url()
+        {
+        }
+        /**
+         * Get settings tab URL.
+         *
+         * Retrieve the URL of a specific tab in the settings page.
+         *
+         * @since 3.23.0
+         * @access public
+         * @static
+         *
+         * @param string $tab_id The ID of the settings tab.
+         *
+         * @return string Settings tab URL.
+         */
+        final public static function get_settings_tab_url($tab_id): string
         {
         }
         /**
@@ -11416,7 +11574,7 @@ namespace Elementor {
          *
          * @return array Settings page tabs, sections and fields.
          */
-        public final function get_tabs()
+        final public function get_tabs()
         {
         }
         /**
@@ -11430,7 +11588,7 @@ namespace Elementor {
          * @param string $tab_id   Tab ID.
          * @param array  $tab_args Optional. Tab arguments. Default is an empty array.
          */
-        public final function add_tab($tab_id, array $tab_args = [])
+        final public function add_tab($tab_id, array $tab_args = [])
         {
         }
         /**
@@ -11446,7 +11604,7 @@ namespace Elementor {
          * @param array  $section_args Optional. Section arguments. Default is an
          *                             empty array.
          */
-        public final function add_section($tab_id, $section_id, array $section_args = [])
+        final public function add_section($tab_id, $section_id, array $section_args = [])
         {
         }
         /**
@@ -11462,7 +11620,7 @@ namespace Elementor {
          * @param string $field_id   Field ID.
          * @param array  $field_args Field arguments.
          */
-        public final function add_field($tab_id, $section_id, $field_id, array $field_args)
+        final public function add_field($tab_id, $section_id, $field_id, array $field_args)
         {
         }
         /**
@@ -11482,7 +11640,7 @@ namespace Elementor {
          *    @type array  $field_args Field arguments.
          * }
          */
-        public final function add_fields($tab_id, $section_id, array $fields)
+        final public function add_fields($tab_id, $section_id, array $fields)
         {
         }
         /**
@@ -11494,7 +11652,7 @@ namespace Elementor {
          * @since 1.5.0
          * @access public
          */
-        public final function register_settings_fields()
+        final public function register_settings_fields()
         {
         }
         /**
@@ -11509,18 +11667,6 @@ namespace Elementor {
         {
         }
         public function get_usage_fields()
-        {
-        }
-        /**
-         * Ensure tabs.
-         *
-         * Make sure the settings page has tabs before inserting any new sections or
-         * fields.
-         *
-         * @since 1.5.0
-         * @access private
-         */
-        private function ensure_tabs()
         {
         }
     }
@@ -11539,7 +11685,7 @@ namespace Elementor {
          */
         const PAGE_ID = 'elementor';
         /**
-         * Go Pro menu priority.
+         * Upgrade menu priority.
          */
         const MENU_PRIORITY_GO_PRO = 502;
         /**
@@ -11563,6 +11709,12 @@ namespace Elementor {
          */
         const TAB_ADVANCED = 'advanced';
         /**
+         * Settings page performance tab slug.
+         */
+        const TAB_PERFORMANCE = 'performance';
+        const ADMIN_MENU_PRIORITY = 10;
+        public \Elementor\Modules\Home\Module $home_module;
+        /**
          * Register admin menu.
          *
          * Add new Elementor Settings admin menu.
@@ -11573,6 +11725,9 @@ namespace Elementor {
          * @access public
          */
         public function register_admin_menu()
+        {
+        }
+        public function display_home_screen()
         {
         }
         /**
@@ -11588,32 +11743,6 @@ namespace Elementor {
         {
         }
         /**
-         * Register Elementor Pro sub-menu.
-         *
-         * Add new Elementor Pro sub-menu under the main Elementor menu.
-         *
-         * Fired by `admin_menu` action.
-         *
-         * @since 1.0.0
-         * @access public
-         */
-        public function register_pro_menu()
-        {
-        }
-        /**
-         * Register Elementor knowledge base sub-menu.
-         *
-         * Add new Elementor knowledge base sub-menu under the main Elementor menu.
-         *
-         * Fired by `admin_menu` action.
-         *
-         * @since 2.0.3
-         * @access public
-         */
-        public function register_knowledge_base_menu()
-        {
-        }
-        /**
          * Go Elementor Pro.
          *
          * Redirect the Elementor Pro page the clicking the Elementor Pro menu link.
@@ -11624,50 +11753,6 @@ namespace Elementor {
          * @access public
          */
         public function handle_external_redirects()
-        {
-        }
-        /**
-         * Display settings page.
-         *
-         * Output the content for the getting started page.
-         *
-         * @since 2.2.0
-         * @access public
-         */
-        public function elementor_getting_started()
-        {
-        }
-        /**
-         * Display settings page.
-         *
-         * Output the content for the custom fonts page.
-         *
-         * @since 2.0.0
-         * @access public
-         */
-        public function elementor_custom_fonts()
-        {
-        }
-        /**
-         * Display settings page.
-         *
-         * Output the content for the custom icons page.
-         *
-         * @since 2.8.0
-         * @access public
-         */
-        public function elementor_custom_icons()
-        {
-        }
-        /**
-         * Display settings page.
-         *
-         * Output the content for the Popups page.
-         *
-         * @since 2.4.0
-         * @access public
-         */
-        public function elementor_popups()
         {
         }
         /**
@@ -11706,7 +11791,7 @@ namespace Elementor {
          *
          * @since 1.7.5
          * @access public
-         * @deprecated 3.0.0
+         * @deprecated 3.0.0 Use `Plugin::$instance->files_manager->clear_cache()` method instead.
          */
         public function update_css_print_method()
         {
@@ -11737,11 +11822,7 @@ namespace Elementor {
         protected function get_page_title()
         {
         }
-        /**
-         * @since 2.2.0
-         * @access private
-         */
-        private function maybe_remove_all_admin_notices()
+        public function add_generator_tag_settings($settings)
         {
         }
         /**
@@ -11766,23 +11847,11 @@ namespace Elementor {
      */
     class Tools extends \Elementor\Settings_Page
     {
+        const CAPABILITY = 'manage_options';
         /**
          * Settings page ID for Elementor tools.
          */
         const PAGE_ID = 'elementor-tools';
-        /**
-         * Register admin menu.
-         *
-         * Add new Elementor Tools admin menu.
-         *
-         * Fired by `admin_menu` action.
-         *
-         * @since 1.0.0
-         * @access public
-         */
-        public function register_admin_menu()
-        {
-        }
         /**
          * Clear cache.
          *
@@ -11795,6 +11864,22 @@ namespace Elementor {
          * @access public
          */
         public function ajax_elementor_clear_cache()
+        {
+        }
+        public function admin_post_elementor_site_clear_cache()
+        {
+        }
+        /**
+         * Recreate kit.
+         *
+         * Recreate default kit (only when default kit does not exist).
+         *
+         * Fired by `wp_ajax_elementor_recreate_kit` action.
+         *
+         * @since 1.0.0
+         * @access public
+         */
+        public function ajax_elementor_recreate_kit()
         {
         }
         /**
@@ -11835,9 +11920,6 @@ namespace Elementor {
         public function __construct()
         {
         }
-        private function get_rollback_versions()
-        {
-        }
         /**
          * Create tabs.
          *
@@ -11862,6 +11944,24 @@ namespace Elementor {
          * @return string Tools page title.
          */
         protected function get_page_title()
+        {
+        }
+        /**
+         * Check if the current user can access the version control tab and rollback versions.
+         *
+         * @return bool
+         */
+        public static function can_user_rollback_versions()
+        {
+        }
+        /**
+         * Check if the beta tester should be displayed.
+         *
+         * @since 3.19.0
+         *
+         * @return bool
+         */
+        public function display_beta_tester(): bool
         {
         }
     }
@@ -11960,18 +12060,6 @@ namespace Elementor {
          */
         const FILTER_INCLUDE = 'include';
         /**
-         * Shapes.
-         *
-         * Holds the list of supported shapes.
-         *
-         * @since 1.3.0
-         * @access private
-         * @static
-         *
-         * @var array A list of supported shapes.
-         */
-        private static $shapes;
-        /**
          * Get shapes.
          *
          * Retrieve a shape from the lists of supported shapes. If no shape specified
@@ -12026,30 +12114,6 @@ namespace Elementor {
         {
         }
         /**
-         * Init shapes.
-         *
-         * Set the supported shapes.
-         *
-         * @since 1.3.0
-         * @access private
-         * @static
-         */
-        private static function init_shapes()
-        {
-        }
-        /**
-         * Get Additional Shapes
-         *
-         * Used to add custom shapes to elementor.
-         *
-         * @since 2.5.0
-         *
-         * @return array
-         */
-        private static function get_additional_shapes()
-        {
-        }
-        /**
          * Get Additional Shapes For Config
          *
          * Used to set additional shape paths for editor
@@ -12072,39 +12136,6 @@ namespace Elementor {
      */
     class Stylesheet
     {
-        /**
-         * CSS Rules.
-         *
-         * Holds the list of CSS rules.
-         *
-         * @since 1.0.0
-         * @access private
-         *
-         * @var array A list of CSS rules.
-         */
-        private $rules = [];
-        /**
-         * Devices.
-         *
-         * Holds the list of devices.
-         *
-         * @since 1.0.0
-         * @access private
-         *
-         * @var array A list of devices.
-         */
-        private $devices = [];
-        /**
-         * Raw CSS.
-         *
-         * Holds the raw CSS.
-         *
-         * @since 1.0.0
-         * @access private
-         *
-         * @var array The raw CSS.
-         */
-        private $raw = [];
         /**
          * Parse CSS rules.
          *
@@ -12167,7 +12198,7 @@ namespace Elementor {
          *
          * @return Stylesheet The current stylesheet class instance.
          */
-        public function add_rules($selector, $style_rules = null, array $query = null)
+        public function add_rules($selector, $style_rules = null, ?array $query = null)
         {
         }
         /**
@@ -12216,88 +12247,6 @@ namespace Elementor {
         public function __toString()
         {
         }
-        /**
-         * Get device maximum value.
-         *
-         * Retrieve the maximum size of any given device.
-         *
-         * @since 1.2.0
-         * @access private
-         *
-         * @throws \RangeException If max value for this device is out of range.
-         *
-         * @param string $device_name Device name.
-         *
-         * @return int
-         */
-        private function get_device_max_value($device_name)
-        {
-        }
-        /**
-         * Query to hash.
-         *
-         * Turns the media query into a hashed string that represents the query
-         * endpoint in the rules list.
-         *
-         * @since 1.2.0
-         * @access private
-         *
-         * @param array $query CSS media query.
-         *
-         * @return string Hashed string of the query.
-         */
-        private function query_to_hash(array $query)
-        {
-        }
-        /**
-         * Hash to query.
-         *
-         * Turns the hashed string to an array that contains the data of the query
-         * endpoint.
-         *
-         * @since 1.2.0
-         * @access private
-         *
-         * @param string $hash Hashed string of the query.
-         *
-         * @return array Media query data.
-         */
-        private function hash_to_query($hash)
-        {
-        }
-        /**
-         * Add query hash.
-         *
-         * Register new endpoint query and sort the rules the way they should be
-         * displayed in the final stylesheet based on the device and the viewport
-         * width.
-         *
-         * @since 1.2.0
-         * @access private
-         *
-         * @param string $query_hash Hashed string of the query.
-         */
-        private function add_query_hash($query_hash)
-        {
-        }
-        /**
-         * Get query hash style format.
-         *
-         * Retrieve formated media query rule with the endpoint width settings.
-         *
-         * The method returns the CSS `@media` rule and supported viewport width in
-         * pixels. It can also handel multiple width endpoints.
-         *
-         * @since 1.2.0
-         * @access private
-         *
-         * @param string $query_hash The hash of the query.
-         *
-         * @return string CSS media query.
-         */
-        private function get_query_hash_style_format($query_hash)
-        {
-        }
     }
 }
 namespace Elementor\TemplateLibrary\Classes {
@@ -12312,48 +12261,6 @@ namespace Elementor\TemplateLibrary\Classes {
     class Import_Images
     {
         /**
-         * Replaced images IDs.
-         *
-         * The IDs of all the new imported images. An array containing the old
-         * attachment ID and the new attachment ID generated after the import.
-         *
-         * @since 1.0.0
-         * @access private
-         *
-         * @var array
-         */
-        private $_replace_image_ids = [];
-        /**
-         * Get image hash.
-         *
-         * Retrieve the sha1 hash of the image URL.
-         *
-         * @since 2.0.0
-         * @access private
-         *
-         * @param string $attachment_url The attachment URL.
-         *
-         * @return string Image hash.
-         */
-        private function get_hash_image($attachment_url)
-        {
-        }
-        /**
-         * Get saved image.
-         *
-         * Retrieve new image ID, if the image has a new ID after the import.
-         *
-         * @since 2.0.0
-         * @access private
-         *
-         * @param array $attachment The attachment.
-         *
-         * @return false|array New image ID  or false.
-         */
-        private function get_saved_image($attachment)
-        {
-        }
-        /**
          * Import image.
          *
          * Import a single image from a remote server, upload the image WordPress
@@ -12361,13 +12268,32 @@ namespace Elementor\TemplateLibrary\Classes {
          * attachment metadata.
          *
          * @since 1.0.0
+         * @since 3.2.0 New `$parent_post_id` option added
          * @access public
          *
          * @param array $attachment The attachment.
+         * @param int   $parent_post_id Optional.
          *
          * @return false|array Imported image data, or false.
          */
-        public function import($attachment)
+        public function import($attachment, $parent_post_id = null)
+        {
+        }
+        /**
+         * Import local file.
+         *
+         * Import a local file directly to WordPress media library.
+         * Used for importing files that are already downloaded locally (e.g., from extracted ZIP).
+         *
+         * @since 3.33.0
+         * @access public
+         *
+         * @param string $local_file_path The local file path.
+         * @param int    $parent_post_id  Optional. Parent post ID.
+         *
+         * @return false|array Imported image data, or false on failure.
+         */
+        public function import_local_file($local_file_path, $parent_post_id = null)
         {
         }
         /**
@@ -12380,6 +12306,119 @@ namespace Elementor\TemplateLibrary\Classes {
          * @access public
          */
         public function __construct()
+        {
+        }
+    }
+    /**
+     * Elementor media collector.
+     *
+     * Collects media URLs during export and creates a media ZIP file.
+     */
+    class Media_Collector
+    {
+        public function __construct()
+        {
+        }
+        /**
+         * Start media collection for export (Step 1: Collect URLs).
+         */
+        public function start_collection()
+        {
+        }
+        /**
+         * Start media processing (Step 2: Download media files and create zip).
+         */
+        public function start_processing()
+        {
+        }
+        public function collect_media_url(string $url, array $media_data = [])
+        {
+        }
+        /**
+         * Process a single media URL (Step 2: Download and save).
+         */
+        public function process_media_url(string $url)
+        {
+        }
+        public function get_collected_urls(): array
+        {
+        }
+        public function process_media_collection(array $media_urls)
+        {
+        }
+        public function create_media_zip()
+        {
+        }
+        public function cleanup()
+        {
+        }
+    }
+    /**
+     * Elementor media mapper.
+     *
+     * Maps media URLs to their corresponding filenames.
+     */
+    class Media_Mapper
+    {
+        const TRANSIENT_KEY = 'elementor_media_mapping';
+        public static function set_mapping($mapping, $media_dir = '')
+        {
+        }
+        public static function get_local_file_path($original_url)
+        {
+        }
+        public static function clear_mapping()
+        {
+        }
+    }
+}
+namespace Elementor\Includes\TemplateLibrary\Data {
+    class Controller extends \Elementor\Data\V2\Base\Controller
+    {
+        public function get_name()
+        {
+        }
+        public function register_endpoints()
+        {
+        }
+        protected function register_index_endpoint()
+        {
+        }
+        public function get_permission_callback($request)
+        {
+        }
+    }
+}
+namespace Elementor\Includes\TemplateLibrary\Data\Endpoints {
+    class Templates extends \Elementor\Data\V2\Base\Endpoint
+    {
+        protected function register()
+        {
+        }
+        public function get_name()
+        {
+        }
+        public function get_format()
+        {
+        }
+        public function get_items($request)
+        {
+        }
+        public function create_items($request)
+        {
+        }
+    }
+}
+namespace Elementor\TemplateLibrary\Forms {
+    class New_Template_Form extends \Elementor\Controls_Stack
+    {
+        public function get_name()
+        {
+        }
+        /**
+         * @throws \Exception If control type is not supported.
+         */
+        public function render()
         {
         }
     }
@@ -12405,16 +12444,15 @@ namespace Elementor\TemplateLibrary {
          * @var Source_Base[]
          */
         protected $_registered_sources = [];
+        // phpcs:ignore PSR2.Classes.PropertyDeclaration.Underscore
         /**
-         * Imported template images.
-         *
-         * Holds an instance of `Import_Images` class.
-         *
-         * @access private
-         *
-         * @var Import_Images
+         * @var Wordpress_Adapter_Interface
          */
-        private $_import_images = null;
+        protected $wordpress_adapter = null;
+        /**
+         * @var Elementor_Adapter_Interface
+         */
+        protected $elementor_adapter = null;
         /**
          * Template library manager constructor.
          *
@@ -12447,6 +12485,12 @@ namespace Elementor\TemplateLibrary {
         public function get_import_images_instance()
         {
         }
+        public function set_wordpress_adapter(\Elementor\Core\Isolation\Wordpress_Adapter_Interface $wordpress_adapter)
+        {
+        }
+        public function set_elementor_adapter(\Elementor\Core\Isolation\Elementor_Adapter_Interface $elementor_adapter): void
+        {
+        }
         /**
          * Register template source.
          *
@@ -12471,9 +12515,8 @@ namespace Elementor\TemplateLibrary {
          * Remove an existing template sources from the list of registered template
          * sources.
          *
-         * @deprecated 2.7.0
-         *
          * @since 1.0.0
+         * @deprecated 2.7.0
          * @access public
          *
          * @param string $id The source ID.
@@ -12516,12 +12559,11 @@ namespace Elementor\TemplateLibrary {
          *
          * Retrieve all the templates from all the registered sources.
          *
-         * @since 1.0.0
-         * @access public
-         *
-         * @return array Templates array.
+         * @param array $filter_sources
+         * @param bool  $force_update
+         * @return array
          */
-        public function get_templates()
+        public function get_templates(array $filter_sources = [], bool $force_update = false): array
         {
         }
         /**
@@ -12554,6 +12596,12 @@ namespace Elementor\TemplateLibrary {
         public function save_template(array $args)
         {
         }
+        public function move_template(array $args)
+        {
+        }
+        public function copy_template(array $args)
+        {
+        }
         /**
          * Update template.
          *
@@ -12568,6 +12616,9 @@ namespace Elementor\TemplateLibrary {
          *                               was updated, `WP_Error` otherwise.
          */
         public function update_template(array $template_data)
+        {
+        }
+        public function rename_template(array $template_data)
         {
         }
         /**
@@ -12619,7 +12670,8 @@ namespace Elementor\TemplateLibrary {
         /**
          * Export template.
          *
-         * Export template to a file.
+         * Export template to a file after ensuring it is a valid Elementor template
+         * and checking user permissions for private posts.
          *
          * @since 1.0.0
          * @access public
@@ -12654,6 +12706,19 @@ namespace Elementor\TemplateLibrary {
         {
         }
         /**
+         * Enable JSON Template Upload
+         *
+         * Runs on the 'elementor/files/allow-file-type/json' Uploads Manager filter.
+         *
+         * @since 3.5.0
+         * @access public
+         *
+         * return bool
+         */
+        public function enable_json_template_upload()
+        {
+        }
+        /**
          * Mark template as favorite.
          *
          * Add the template to the user favorite templates.
@@ -12668,34 +12733,40 @@ namespace Elementor\TemplateLibrary {
         public function mark_template_as_favorite($args)
         {
         }
-        /**
-         * Register default template sources.
-         *
-         * Register the 'local' and 'remote' template sources that Elementor use by
-         * default.
-         *
-         * @since 1.0.0
-         * @access private
-         */
-        private function register_default_sources()
+        public function import_from_json(array $args)
+        {
+        }
+        public function get_item_children(array $args)
+        {
+        }
+        public function search_templates(array $args)
+        {
+        }
+        public function load_more_templates(array $args)
+        {
+        }
+        public function create_folder(array $args)
+        {
+        }
+        public function get_folders(array $args)
         {
         }
         /**
-         * Handle ajax request.
-         *
-         * Fire authenticated ajax actions for any given ajax request.
-         *
-         * @since 1.0.0
-         * @access private
-         *
-         * @param string $ajax_request Ajax request.
-         *
-         * @param array $data
-         *
-         * @return mixed
-         * @throws \Exception
+         * @throws \Exception If template import fails, file validation errors occur, or processing encounters issues.
          */
-        private function handle_ajax_request($ajax_request, array $data)
+        public function save_template_screenshot($data): string
+        {
+        }
+        /**
+         * @throws \Exception If template processing fails or data validation errors occur.
+         */
+        public function template_screenshot_failed($data): string
+        {
+        }
+        public function bulk_delete_templates($data)
+        {
+        }
+        public function bulk_undo_delete_items($data)
         {
         }
         /**
@@ -12718,44 +12789,65 @@ namespace Elementor\TemplateLibrary {
         public function handle_direct_actions()
         {
         }
-        /**
-         * On successful template import.
-         *
-         * Redirect the user to the template library after template import was
-         * successful finished.
-         *
-         * @since 2.3.0
-         * @access private
-         */
-        private function on_direct_import_template_success()
+        public function bulk_move_templates(array $args)
         {
         }
-        /**
-         * @since 2.3.0
-         * @access private
-         */
-        private function handle_direct_action_error($message)
+        public function bulk_copy_templates(array $args)
         {
         }
-        /**
-         * Ensure arguments exist.
-         *
-         * Checks whether the required arguments exist in the specified arguments.
-         *
-         * @since 1.0.0
-         * @access private
-         *
-         * @param array $required_args  Required arguments to check whether they
-         *                              exist.
-         * @param array $specified_args The list of all the specified arguments to
-         *                              check against.
-         *
-         * @return \WP_Error|true True on success, 'WP_Error' otherwise.
-         */
-        private function ensure_args(array $required_args, array $specified_args)
+        public function get_templates_quota(array $args)
         {
         }
     }
+}
+namespace Elementor\Includes\TemplateLibrary\Sources\AdminMenuItems {
+    class Add_New_Template_Menu_Item implements \Elementor\Core\Admin\Menu\Interfaces\Admin_Menu_Item
+    {
+        public function is_visible()
+        {
+        }
+        public function get_parent_slug()
+        {
+        }
+        public function get_label()
+        {
+        }
+        public function get_capability()
+        {
+        }
+    }
+    class Saved_Templates_Menu_Item implements \Elementor\Core\Admin\Menu\Interfaces\Admin_Menu_Item
+    {
+        public function is_visible()
+        {
+        }
+        public function get_parent_slug()
+        {
+        }
+        public function get_label()
+        {
+        }
+        public function get_capability()
+        {
+        }
+    }
+    class Templates_Categories_Menu_Item implements \Elementor\Core\Admin\Menu\Interfaces\Admin_Menu_Item
+    {
+        public function is_visible()
+        {
+        }
+        public function get_parent_slug()
+        {
+        }
+        public function get_label()
+        {
+        }
+        public function get_capability()
+        {
+        }
+    }
+}
+namespace Elementor\TemplateLibrary {
     /**
      * Elementor template library source base.
      *
@@ -12768,16 +12860,6 @@ namespace Elementor\TemplateLibrary {
     abstract class Source_Base
     {
         /**
-         * User meta.
-         *
-         * Holds the current user meta data.
-         *
-         * @access private
-         *
-         * @var array
-         */
-        private $user_meta;
-        /**
          * Get template ID.
          *
          * Retrieve the template ID.
@@ -12786,7 +12868,7 @@ namespace Elementor\TemplateLibrary {
          * @access public
          * @abstract
          */
-        public abstract function get_id();
+        abstract public function get_id();
         /**
          * Get template title.
          *
@@ -12796,7 +12878,7 @@ namespace Elementor\TemplateLibrary {
          * @access public
          * @abstract
          */
-        public abstract function get_title();
+        abstract public function get_title();
         /**
          * Register template data.
          *
@@ -12807,7 +12889,7 @@ namespace Elementor\TemplateLibrary {
          * @access public
          * @abstract
          */
-        public abstract function register_data();
+        abstract public function register_data();
         /**
          * Get templates.
          *
@@ -12820,7 +12902,7 @@ namespace Elementor\TemplateLibrary {
          * @param array $args Optional. Filter templates list based on a set of
          *                    arguments. Default is an empty array.
          */
-        public abstract function get_items($args = []);
+        abstract public function get_items($args = []);
         /**
          * Get template.
          *
@@ -12832,7 +12914,7 @@ namespace Elementor\TemplateLibrary {
          *
          * @param int $template_id The template ID.
          */
-        public abstract function get_item($template_id);
+        abstract public function get_item($template_id);
         /**
          * Get template data.
          *
@@ -12844,7 +12926,7 @@ namespace Elementor\TemplateLibrary {
          *
          * @param array $args Custom template arguments.
          */
-        public abstract function get_data(array $args);
+        abstract public function get_data(array $args);
         /**
          * Delete template.
          *
@@ -12856,7 +12938,7 @@ namespace Elementor\TemplateLibrary {
          *
          * @param int $template_id The template ID.
          */
-        public abstract function delete_template($template_id);
+        abstract public function delete_template($template_id);
         /**
          * Save template.
          *
@@ -12868,7 +12950,7 @@ namespace Elementor\TemplateLibrary {
          *
          * @param array $template_data The template data.
          */
-        public abstract function save_item($template_data);
+        abstract public function save_item($template_data);
         /**
          * Update template.
          *
@@ -12880,7 +12962,7 @@ namespace Elementor\TemplateLibrary {
          *
          * @param array $new_data New template data.
          */
-        public abstract function update_item($new_data);
+        abstract public function update_item($new_data);
         /**
          * Export template.
          *
@@ -12892,7 +12974,7 @@ namespace Elementor\TemplateLibrary {
          *
          * @param int $template_id The template ID.
          */
-        public abstract function export_template($template_id);
+        abstract public function export_template($template_id);
         /**
          * Template library source base constructor.
          *
@@ -13020,6 +13102,216 @@ namespace Elementor\TemplateLibrary {
         protected function process_element_export_import_content(\Elementor\Controls_Stack $element, $method)
         {
         }
+        public function get_item_children(array $args = [])
+        {
+        }
+        public function search_templates(array $args = [])
+        {
+        }
+        public function save_folder(array $folder_data = [])
+        {
+        }
+        public function move_template_to_folder(array $folder_data = [])
+        {
+        }
+        public function move_bulk_templates_to_folder(array $folder_data = [])
+        {
+        }
+        public function save_bulk_items(array $args = [])
+        {
+        }
+        public function get_bulk_items(array $args = [])
+        {
+        }
+        /**
+         * @param int $template_id
+         * @return \Elementor\Core\Base\Document|\WP_Error
+         */
+        public function create_document_for_preview(int $template_id)
+        {
+        }
+        /**
+         * @param int   $template_id
+         * @param mixed $data
+         * @return string|\WP_Error
+         * @throws \Exception If template source operation fails or validation errors occur.
+         */
+        public function save_item_preview(int $template_id, $data)
+        {
+        }
+        /**
+         * @param int    $template_id
+         * @param string $error
+         * @return string|\WP_Error
+         * @throws \Exception If template processing fails or data validation errors occur.
+         */
+        public function mark_preview_as_failed(int $template_id, string $error)
+        {
+        }
+        /**
+         * @param int[] $template_ids
+         * @return bool|\WP_Error
+         */
+        public function bulk_delete_items(array $template_ids)
+        {
+        }
+        /**
+         * @param int[] $template_ids
+         * @return bool|\WP_Error
+         */
+        public function bulk_undo_delete_items(array $template_ids)
+        {
+        }
+        /**
+         * @return array|\WP_Error
+         */
+        public function get_quota()
+        {
+        }
+        /**
+         * @return array|\WP_Error
+         */
+        public function import_template($name, $path)
+        {
+        }
+        public function supports_quota(): bool
+        {
+        }
+        public function validate_quota(array $items)
+        {
+        }
+        public function prepare_import_template_data($file_path)
+        {
+        }
+        /**
+         * Send file headers.
+         *
+         * Set the file header when export template data to a file.
+         *
+         * @since 1.6.0
+         * @access protected
+         *
+         * @param string $file_name File name.
+         * @param int    $file_size File size.
+         */
+        protected function send_file_headers($file_name, $file_size)
+        {
+        }
+        protected function filesize($path)
+        {
+        }
+        protected function serve_zip($zip_complete_path): void
+        {
+        }
+        protected function serve_file(string $file_content): void
+        {
+        }
+    }
+    class Source_Cloud extends \Elementor\TemplateLibrary\Source_Base
+    {
+        const FOLDER_RESOURCE_TYPE = 'FOLDER';
+        const TEMPLATE_RESOURCE_TYPE = 'TEMPLATE';
+        protected function get_app(): \Elementor\Modules\CloudLibrary\Connect\Cloud_Library
+        {
+        }
+        public function get_id(): string
+        {
+        }
+        public function get_title(): string
+        {
+        }
+        public function register_data()
+        {
+        }
+        public function supports_quota(): bool
+        {
+        }
+        public function get_items($args = [])
+        {
+        }
+        public function get_item_children(array $args = [])
+        {
+        }
+        public function get_item($id)
+        {
+        }
+        public function get_data(array $args)
+        {
+        }
+        public function delete_template($template_id)
+        {
+        }
+        public function save_item($template_data): int
+        {
+        }
+        public function save_folder(array $folder_data = [])
+        {
+        }
+        public function update_item($template_data)
+        {
+        }
+        public function search_templates(array $args = [])
+        {
+        }
+        public function export_template($id)
+        {
+        }
+        protected function handle_export_file(array $data): void
+        {
+        }
+        protected function handle_export_folder(int $folder_id)
+        {
+        }
+        public function export_multiple_templates(array $template_ids)
+        {
+        }
+        protected function handle_zip_file(string $temp_path, array $files): array
+        {
+        }
+        public function move_template_to_folder(array $args = [])
+        {
+        }
+        public function move_bulk_templates_to_folder(array $args = [])
+        {
+        }
+        public function save_item_preview($template_id, $data)
+        {
+        }
+        public function mark_preview_as_failed($template_id, $data)
+        {
+        }
+        /**
+         * @param int $template_id
+         * @return Document|\WP_Error
+         * @throws \Exception If the user has no permission or the post is not found.
+         */
+        public function create_document_for_preview(int $template_id)
+        {
+        }
+        protected function save_document_for_preview($template_content)
+        {
+        }
+        public function bulk_delete_items(array $template_ids)
+        {
+        }
+        public function bulk_undo_delete_items(array $template_ids)
+        {
+        }
+        public function save_bulk_items(array $data = [])
+        {
+        }
+        public function get_bulk_items(array $args = [])
+        {
+        }
+        public function get_quota()
+        {
+        }
+        public function import_template($name, $path)
+        {
+        }
+        public function validate_quota($items)
+        {
+        }
     }
     /**
      * Elementor template library local source.
@@ -13045,7 +13337,8 @@ namespace Elementor\TemplateLibrary {
         const TAXONOMY_CATEGORY_SLUG = 'elementor_library_category';
         /**
          * Elementor template-library meta key.
-         * @deprecated 2.3.0 Use \Elementor\Core\Base\Document::TYPE_META_KEY instead
+         *
+         * @deprecated 2.3.0 Use `Elementor\Core\Base\Document::TYPE_META_KEY` const instead.
          */
         const TYPE_META_KEY = '_elementor_template_type';
         /**
@@ -13057,28 +13350,8 @@ namespace Elementor\TemplateLibrary {
          */
         const BULK_EXPORT_ACTION = 'elementor_export_multiple_templates';
         const ADMIN_MENU_SLUG = 'edit.php?post_type=elementor_library';
+        const ADMIN_MENU_PRIORITY = 10;
         const ADMIN_SCREEN_ID = 'edit-elementor_library';
-        /**
-         * Template types.
-         *
-         * Holds the list of supported template types that can be displayed.
-         *
-         * @access private
-         * @static
-         *
-         * @var array
-         */
-        private static $template_types = [];
-        /**
-         * Post type object.
-         *
-         * Holds the post type object of the current post.
-         *
-         * @access private
-         *
-         * @var \WP_Post_Type
-         */
-        private $post_type_object;
         /**
          * @since 2.3.0
          * @access public
@@ -13192,20 +13465,6 @@ namespace Elementor\TemplateLibrary {
         public function register_data()
         {
         }
-        /**
-         * Remove Add New item from admin menu.
-         *
-         * Fired by `admin_menu` action.
-         *
-         * @since 2.4.0
-         * @access public
-         */
-        public function admin_menu_reorder()
-        {
-        }
-        public function admin_menu()
-        {
-        }
         public function admin_title($admin_title, $title)
         {
         }
@@ -13241,6 +13500,13 @@ namespace Elementor\TemplateLibrary {
          * @return \WP_Error|int The ID of the saved/updated template, `WP_Error` otherwise.
          */
         public function save_item($template_data)
+        {
+        }
+        protected function is_valid_template_type($type)
+        {
+        }
+        /** For testing purposes only, in order to be able to mock the `WP_CLI` constant. */
+        protected function is_wp_cli()
         {
         }
         /**
@@ -13304,6 +13570,9 @@ namespace Elementor\TemplateLibrary {
         public function delete_template($template_id)
         {
         }
+        public function bulk_delete_items(array $template_ids)
+        {
+        }
         /**
          * Export local template.
          *
@@ -13335,28 +13604,6 @@ namespace Elementor\TemplateLibrary {
         {
         }
         /**
-         * Find temporary files.
-         *
-         * Recursively finds a list of temporary files from the extracted zip file.
-         *
-         * Example return data:
-         *
-         * [
-         *  0 => '/www/wp-content/uploads/elementor/tmp/5eb3a7a411d44/templates/block-2-col-marble-title.json',
-         *  1 => '/www/wp-content/uploads/elementor/tmp/5eb3a7a411d44/templates/block-2-col-text-and-photo.json',
-         * ]
-         *
-         * @since 2.9.8
-         * @access private
-         *
-         * @param string $temp_path - The temporary file path to scan for template files
-         *
-         * @return array An array of temporary files on the filesystem
-         */
-        private function find_temp_files($temp_path)
-        {
-        }
-        /**
          * Import local template.
          *
          * Import template from a file.
@@ -13364,9 +13611,8 @@ namespace Elementor\TemplateLibrary {
          * @since 1.0.0
          * @access public
          *
-         * @param string $name - The file name
-         * @param string $path - The file path
-         *
+         * @param string $name - The file name.
+         * @param string $path - The file path.
          * @return \WP_Error|array An array of items on success, 'WP_Error' on failure.
          */
         public function import_template($name, $path)
@@ -13422,7 +13668,7 @@ namespace Elementor\TemplateLibrary {
         /**
          * Is template library supports export.
          *
-         * whether the template library supports export.
+         * Whether the template library supports export.
          *
          * Template saved by the user locally on his site, support export by default
          * but this can be changed using a filter.
@@ -13458,22 +13704,6 @@ namespace Elementor\TemplateLibrary {
         {
         }
         /**
-         * Get template export link.
-         *
-         * Retrieve the link used to export a single template based on the template
-         * ID.
-         *
-         * @since 2.0.0
-         * @access private
-         *
-         * @param int $template_id The template ID.
-         *
-         * @return string Template export URL.
-         */
-        private function get_export_link($template_id)
-        {
-        }
-        /**
          * On template save.
          *
          * Run this method when template is being saved.
@@ -13487,21 +13717,6 @@ namespace Elementor\TemplateLibrary {
          * @param \WP_Post $post    The current post object.
          */
         public function on_save_post($post_id, \WP_Post $post)
-        {
-        }
-        /**
-         * Save item type.
-         *
-         * When saving/updating templates, this method is used to update the post
-         * meta data and the taxonomy.
-         *
-         * @since 1.0.1
-         * @access private
-         *
-         * @param int    $post_id Post ID.
-         * @param string $type    Item type.
-         */
-        private function save_item_type($post_id, $type)
         {
         }
         /**
@@ -13568,12 +13783,9 @@ namespace Elementor\TemplateLibrary {
          * @access public
          *
          * @param string $which The location of the extra table nav markup: 'top' or 'bottom'.
-         * @param array $args
+         * @param array  $args
          */
         public function maybe_render_blank_state($which, array $args = [])
-        {
-        }
-        private function render_blank_state($current_type, array $args = [])
         {
         }
         /**
@@ -13587,74 +13799,23 @@ namespace Elementor\TemplateLibrary {
          * @since 3.1.0
          * @access public
          *
-         * @param string $current_type_label The Entity title
-         * @param string $href The URL for the 'Add New' button
-         * @param string $description The sub title describing the Entity (Post Type, Taxonomy, etc.)
+         * @param string $current_type_label The Entity title.
+         * @param string $href The URL for the 'Add New' button.
+         * @param string $description The sub title describing the Entity (Post Type, Taxonomy, etc.).
          */
         public function print_blank_state_template($current_type_label, $href, $description)
         {
         }
+        /**
+         * Add filter by category.
+         *
+         * In the templates library, add a filter by Elementor library category.
+         *
+         * @access public
+         *
+         * @param string $post_type The post type slug.
+         */
         public function add_filter_by_category($post_type)
-        {
-        }
-        /**
-         * Import single template.
-         *
-         * Import template from a file to the database.
-         *
-         * @since 1.6.0
-         * @access private
-         *
-         * @param string $file_name File name.
-         *
-         * @return \WP_Error|int|array Local template array, or template ID, or
-         *                             `WP_Error`.
-         */
-        private function import_single_template($file_name)
-        {
-        }
-        /**
-         * Prepare template to export.
-         *
-         * Retrieve the relevant template data and return them as an array.
-         *
-         * @since 1.6.0
-         * @access private
-         *
-         * @param int $template_id The template ID.
-         *
-         * @return \WP_Error|array Exported template data.
-         */
-        private function prepare_template_export($template_id)
-        {
-        }
-        /**
-         * Send file headers.
-         *
-         * Set the file header when export template data to a file.
-         *
-         * @since 1.6.0
-         * @access private
-         *
-         * @param string $file_name File name.
-         * @param int    $file_size File size.
-         */
-        private function send_file_headers($file_name, $file_size)
-        {
-        }
-        /**
-         * Get template label by type.
-         *
-         * Retrieve the template label for any given template type.
-         *
-         * @since 2.0.0
-         * @access private
-         *
-         * @param string $template_type Template type.
-         *
-         * @return string Template label.
-         */
-        private function get_template_label_by_type($template_type)
         {
         }
         /**
@@ -13672,15 +13833,7 @@ namespace Elementor\TemplateLibrary {
         public function admin_query_filter_types(\WP_Query $query)
         {
         }
-        /**
-         * Add template library actions.
-         *
-         * Register filters and actions for the template library.
-         *
-         * @since 2.0.0
-         * @access private
-         */
-        private function add_actions()
+        public function on_template_update(\Elementor\Core\Base\Document $document, array $data)
         {
         }
         /**
@@ -13697,13 +13850,10 @@ namespace Elementor\TemplateLibrary {
         public function admin_columns_headers($posts_columns)
         {
         }
-        public function get_current_tab_group($default = '')
+        public function get_current_tab_group()
         {
         }
-        private function get_library_title()
-        {
-        }
-        private function is_current_screen()
+        public function save_bulk_items(array $args = [])
         {
         }
         /**
@@ -13729,6 +13879,8 @@ namespace Elementor\TemplateLibrary {
      */
     class Source_Remote extends \Elementor\TemplateLibrary\Source_Base
     {
+        const API_TEMPLATES_URL = 'https://my.elementor.com/api/connect/v1/library/templates';
+        const TEMPLATES_DATA_TRANSIENT_KEY_PREFIX = 'elementor_remote_templates_data_';
         /**
          * Get remote template ID.
          *
@@ -13775,7 +13927,7 @@ namespace Elementor\TemplateLibrary {
          * @since 1.0.0
          * @access public
          *
-         * @param array $args Optional. Nou used in remote source.
+         * @param array $args Optional. Not used in remote source.
          *
          * @return array Remote templates.
          */
@@ -13878,10 +14030,53 @@ namespace Elementor\TemplateLibrary {
         {
         }
         /**
+         * Get templates data from a transient or from a remote request.
+         * In any of the following 2 conditions, the remote request will be triggered:
+         * 1. Force update - "$force_update = true" parameter was passed.
+         * 2. The data saved in the transient is empty or not exist.
+         *
+         * @param bool $force_update
+         * @return array
+         */
+        protected function get_templates_data(bool $force_update): array
+        {
+        }
+        /**
+         * Get the templates from a remote server and set a transient.
+         *
+         * @param string $editor_layout_type
+         * @return array
+         */
+        protected function get_templates(string $editor_layout_type): array
+        {
+        }
+        /**
+         * Fetch templates from the remote server.
+         *
+         * @param string $editor_layout_type
+         * @return array|false
+         */
+        protected function get_templates_remotely(string $editor_layout_type)
+        {
+        }
+        /**
+         * Prepare the body arguments for the remote request.
+         *
+         * @param string $editor_layout_type
+         *
+         * @return array
+         */
+        protected function get_templates_body_args(string $editor_layout_type): array
+        {
+        }
+        /**
          * @since 2.2.0
          * @access private
          */
-        private function prepare_template(array $template_data)
+        protected function prepare_template(array $template_data)
+        {
+        }
+        public function clear_cache()
         {
         }
     }
@@ -13897,18 +14092,7 @@ namespace Elementor {
      */
     class Tracker
     {
-        /**
-         * API URL.
-         *
-         * Holds the URL of the Tracker API.
-         *
-         * @since 1.0.0
-         * @access private
-         *
-         * @var string API URL.
-         */
-        private static $_api_url = 'https://my.elementor.com/api/v1/tracker/';
-        private static $notice_shown = false;
+        const LAST_TERMS_UPDATED = '2025-07-07';
         /**
          * Init.
          *
@@ -13963,6 +14147,15 @@ namespace Elementor {
         public static function is_allow_track()
         {
         }
+        public static function get_last_update_time()
+        {
+        }
+        public static function set_last_update_time(): void
+        {
+        }
+        public static function has_terms_changed($terms_updated = self::LAST_TERMS_UPDATED): bool
+        {
+        }
         /**
          * Handle tracker actions.
          *
@@ -13989,32 +14182,13 @@ namespace Elementor {
         {
         }
         /**
-         * Get system reports data.
+         * Get non elementor post usages.
          *
-         * Retrieve the data from system reports.
-         *
-         * @since 2.0.0
-         * @access private
-         * @static
-         *
-         * @return array The data from system reports.
+         * Retrieve the number of posts that not using elementor.
+         * @return array The number of posts using not used by Elementor grouped by post types
+         *               and post status.
          */
-        private static function get_system_reports_data()
-        {
-        }
-        /**
-         * Get last send time.
-         *
-         * Retrieve the last time tracking data was sent.
-         *
-         * @since 2.0.0
-         * @access private
-         * @static
-         *
-         * @return int|false The last time tracking data was sent, or false if
-         *                   tracking data never sent.
-         */
-        private static function get_last_send_time()
+        public static function get_non_elementor_posts_usage()
         {
         }
         /**
@@ -14048,6 +14222,84 @@ namespace Elementor {
         {
         }
         /**
+         * Get usage of general settings.
+         * 'Elementor->Settings->General'.
+         *
+         * @return array
+         */
+        public static function get_settings_general_usage()
+        {
+        }
+        /**
+         * Get usage of advanced settings.
+         * 'Elementor->Settings->Advanced'.
+         *
+         * @return array
+         */
+        public static function get_settings_advanced_usage()
+        {
+        }
+        /**
+         * Get usage of performance settings.
+         * 'Elementor->Settings->Performance'.
+         *
+         * @return array
+         */
+        public static function get_settings_performance_usage()
+        {
+        }
+        /**
+         * Get usage of experiments settings.
+         *
+         * 'Elementor->Settings->Experiments'.
+         *
+         * @return array
+         */
+        public static function get_settings_experiments_usage()
+        {
+        }
+        /**
+         * Get usage of general tools.
+         * 'Elementor->Tools->General'.
+         *
+         * @return array
+         */
+        public static function get_tools_general_usage()
+        {
+        }
+        /**
+         * Get usage of 'version control' tools.
+         * 'Elementor->Tools->Version Control'.
+         *
+         * @return array
+         */
+        public static function get_tools_version_control_usage()
+        {
+        }
+        /**
+         * Get usage of 'maintenance' tools.
+         * 'Elementor->Tools->Maintenance'.
+         *
+         * @return array
+         */
+        public static function get_tools_maintenance_usage()
+        {
+        }
+        /**
+         * Get library usage extend.
+         *
+         * Retrieve the number of Elementor library items saved.
+         *
+         * @return array The number of Elementor library items grouped by post types, post status
+         *               and meta value.
+         */
+        public static function get_library_usage_extend()
+        {
+        }
+        public static function get_events()
+        {
+        }
+        /**
          * Get the tracking data
          *
          * Retrieve tracking data and apply filter
@@ -14063,6 +14315,38 @@ namespace Elementor {
         {
         }
     }
+    class User_Data
+    {
+        const API_NAMESPACE = 'elementor/v1';
+        const API_BASE = '/user-data/current-user';
+        public static function init()
+        {
+        }
+        /**
+         * @param \WP_REST_Request $request The request object.
+         * @return \WP_REST_Response|\WP_Error Response object or error.
+         */
+        public static function get_current_user($request)
+        {
+        }
+        /**
+         * @param \WP_REST_Request $request The request object.
+         * @return \WP_REST_Response|\WP_Error Response object or error.
+         */
+        public static function update_current_user($request)
+        {
+        }
+        /**
+         * @param array            $param The parameter value.
+         * @param \WP_REST_Request $request The request object.
+         * @param string           $key The parameter key.
+         *
+         * @return array|null The sanitized array or null.
+         */
+        public static function sanitize_suppressed_messages($param, $request, $key)
+        {
+        }
+    }
     /**
      * Elementor user.
      *
@@ -14074,22 +14358,39 @@ namespace Elementor {
     class User
     {
         /**
-         * The admin notices key.
+         * Holds the admin notices key.
+         *
+         * @var string Admin notices key.
          */
         const ADMIN_NOTICES_KEY = 'elementor_admin_notices';
+        /**
+         * Holds the editor introduction screen key.
+         *
+         * @var string Introduction key.
+         */
         const INTRODUCTION_KEY = 'elementor_introduction';
+        /**
+         * Holds the beta tester key.
+         *
+         * @var string Beta tester key.
+         */
         const BETA_TESTER_META_KEY = 'elementor_beta_tester';
         /**
-         * API URL.
-         *
          * Holds the URL of the Beta Tester Opt-in API.
          *
          * @since 1.0.0
-         * @access private
          *
          * @var string API URL.
          */
         const BETA_TESTER_API_URL = 'https://my.elementor.com/api/v1/beta_tester/';
+        /**
+         * Holds the dismissed editor notices key.
+         *
+         * @since 3.19.0
+         *
+         * @var string Editor notices key.
+         */
+        const DISMISSED_EDITOR_NOTICES_KEY = 'elementor_dismissed_editor_notices';
         /**
          * Init.
          *
@@ -14103,6 +14404,7 @@ namespace Elementor {
         {
         }
         /**
+         * @param Ajax $ajax
          * @since 2.1.0
          * @access public
          * @static
@@ -14162,18 +14464,18 @@ namespace Elementor {
          * Retrieve the list of notices for the current user.
          *
          * @since 2.0.0
-         * @access private
+         * @access public
          * @static
          *
          * @return array A list of user notices.
          */
-        private static function get_user_notices()
+        public static function get_user_notices()
         {
         }
         /**
-         * Is user notice viewed.
+         * Is admin notice viewed.
          *
-         * Whether the notice was viewed by the user.
+         * Whether the admin notice was viewed by the current user.
          *
          * @since 1.0.0
          * @access public
@@ -14181,15 +14483,29 @@ namespace Elementor {
          *
          * @param int $notice_id The notice ID.
          *
-         * @return bool Whether the notice was viewed by the user.
+         * @return bool Whether the admin notice was viewed by the user.
          */
         public static function is_user_notice_viewed($notice_id)
         {
         }
         /**
+         * Checks whether the current user is allowed to upload JSON files.
+         *
+         * Note: The 'json-upload' capability is managed by the Role Manager as a part of its blacklist restrictions.
+         * In this context, we are negating the user's permission check to use it as a whitelist, allowing uploads.
+         *
+         * @return bool Whether the current user can upload JSON files.
+         */
+        public static function is_current_user_can_upload_json()
+        {
+        }
+        public static function is_current_user_can_use_custom_html()
+        {
+        }
+        /**
          * Set admin notice as viewed.
          *
-         * Flag the user admin notice as viewed using an authenticated ajax request.
+         * Flag the admin notice as viewed by the current user, using an authenticated ajax request.
          *
          * Fired by `wp_ajax_elementor_set_admin_notice_viewed` action.
          *
@@ -14201,6 +14517,16 @@ namespace Elementor {
         {
         }
         /**
+         * @param string $notice_id
+         * @param bool   $is_viewed
+         * @param array  $meta
+         *
+         * @return void
+         */
+        public static function set_user_notice($notice_id, $is_viewed = true, $meta = null)
+        {
+        }
+        /**
          * @since 2.1.0
          * @access public
          * @static
@@ -14208,6 +14534,9 @@ namespace Elementor {
         public static function set_introduction_viewed(array $data)
         {
         }
+        /**
+         * @throws \Exception If the user cannot install plugins.
+         */
         public static function register_as_beta_tester(array $data)
         {
         }
@@ -14222,6 +14551,46 @@ namespace Elementor {
         public static function get_introduction_meta($key = '')
         {
         }
+        /**
+         * Get a user option with a fallback value.
+         *
+         * @param string $option   Option key.
+         * @param int    $user_id  User ID.
+         * @param mixed  $fallback Default fallback value.
+         *
+         * @return mixed
+         */
+        public static function get_user_option_with_default($option, $user_id, $fallback)
+        {
+        }
+        /**
+         * Get dismissed editor notices.
+         *
+         * Retrieve the list of dismissed editor notices for the current user.
+         *
+         * @since 3.19.0
+         * @access public
+         * @static
+         *
+         * @return array A list of dismissed editor notices.
+         */
+        public static function get_dismissed_editor_notices()
+        {
+        }
+        /**
+         * Set dismissed editor notices for the current user.
+         *
+         * @since 3.19.0
+         * @access public
+         * @static
+         *
+         * @param array $data Editor notices.
+         *
+         * @return void
+         */
+        public static function set_dismissed_editor_notices(array $data)
+        {
+        }
     }
     /**
      * Elementor utils.
@@ -14234,27 +14603,25 @@ namespace Elementor {
     class Utils
     {
         const DEPRECATION_RANGE = 0.4;
+        const EDITOR_BREAK_LINES_OPTION_KEY = 'elementor_editor_break_lines';
         /**
-         * A list of safe tage for `validate_html_tag` method.
+         * A list of safe tags for `validate_html_tag` method.
          */
-        const ALLOWED_HTML_WRAPPER_TAGS = ['article', 'aside', 'div', 'footer', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'main', 'nav', 'p', 'section', 'span'];
+        const ALLOWED_HTML_WRAPPER_TAGS = ['a', 'article', 'aside', 'button', 'div', 'footer', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'main', 'nav', 'p', 'section', 'span'];
+        const EXTENDED_ALLOWED_HTML_TAGS = ['iframe' => ['iframe' => ['allow' => true, 'allowfullscreen' => true, 'frameborder' => true, 'height' => true, 'loading' => true, 'name' => true, 'referrerpolicy' => true, 'sandbox' => true, 'src' => true, 'width' => true]], 'svg' => ['svg' => ['aria-hidden' => true, 'aria-labelledby' => true, 'class' => true, 'height' => true, 'role' => true, 'viewbox' => true, 'width' => true, 'xmlns' => true], 'g' => ['fill' => true], 'title' => ['title' => true], 'path' => ['d' => true, 'fill' => true]], 'image' => ['img' => ['srcset' => true, 'sizes' => true]]];
         /**
-         * Is ajax.
+         * Variables for free to pro upsale modal promotions
+         */
+        const ANIMATED_HEADLINE = 'animated_headline';
+        const CTA = 'cta';
+        const VIDEO_PLAYLIST = 'video_playlist';
+        const TESTIMONIAL_WIDGET = 'testimonial_widget';
+        const IMAGE_CAROUSEL = 'image_carousel';
+        /**
+         * Whether WordPress CLI mode is enabled or not.
          *
-         * Whether the current request is a WordPress ajax request.
-         *
-         * @since 1.0.0
-         * @deprecated 2.6.0 Use `wp_doing_ajax()` instead.
          * @access public
          * @static
-         *
-         * @return bool True if it's a WordPress ajax request, false otherwise.
-         */
-        public static function is_ajax()
-        {
-        }
-        /**
-         * Is WP CLI.
          *
          * @return bool
          */
@@ -14262,17 +14629,37 @@ namespace Elementor {
         {
         }
         /**
-         * Is script debug.
-         *
          * Whether script debug is enabled or not.
          *
          * @since 1.0.0
          * @access public
          * @static
          *
-         * @return bool True if it's a script debug is active, false otherwise.
+         * @return bool
          */
         public static function is_script_debug()
+        {
+        }
+        /**
+         * Whether Elementor debug is enabled or not.
+         *
+         * @access public
+         * @static
+         *
+         * @return bool
+         */
+        public static function is_elementor_debug()
+        {
+        }
+        /**
+         * Whether Elementor test mode is enabled or not.
+         *
+         * @access public
+         * @static
+         *
+         * @return bool
+         */
+        public static function is_elementor_tests()
         {
         }
         /**
@@ -14300,11 +14687,11 @@ namespace Elementor {
          * @static
          * @access public
          *
-         * @param $from
-         * @param $to
+         * @param string $from
+         * @param string $to
          *
          * @return string
-         * @throws \Exception
+         * @throws \Exception If URLs are missing or invalid URLs provided.
          */
         public static function replace_urls($from, $to)
         {
@@ -14402,9 +14789,10 @@ namespace Elementor {
          *
          * @since 1.9.0
          * @access public
+         * @deprecated 3.3.0 Use `Plugin::$instance->documents->get_create_new_post_url()` instead.
          * @static
          *
-         * @param string $post_type Optional. Post type slug. Default is 'page'.
+         * @param string      $post_type Optional. Post type slug. Default is 'page'.
          * @param string|null $template_type Optional. Query arg 'template_type'. Default is null.
          *
          * @return string A URL for creating new post using Elementor.
@@ -14448,7 +14836,7 @@ namespace Elementor {
          * @access public
          * @static
          */
-        public static function array_inject($array, $key, $insert)
+        public static function array_inject($base_array, $key, $insert)
         {
         }
         /**
@@ -14463,6 +14851,16 @@ namespace Elementor {
         public static function render_html_attributes(array $attributes)
         {
         }
+        /**
+         * Safe print html attributes
+         *
+         * @access public
+         * @static
+         * @param array $attributes
+         */
+        public static function print_html_attributes(array $attributes)
+        {
+        }
         public static function get_meta_viewport($context = '')
         {
         }
@@ -14470,9 +14868,10 @@ namespace Elementor {
          * Add Elementor Config js vars to the relevant script handle,
          * WP will wrap it with <script> tag.
          * To make sure this script runs thru the `script_loader_tag` hook, use a known handle value.
+         *
          * @param string $handle
          * @param string $js_var
-         * @param mixed $config
+         * @param mixed  $config
          */
         public static function print_js_config($handle, $js_var, $config)
         {
@@ -14483,7 +14882,7 @@ namespace Elementor {
         /**
          * Checks a control value for being empty, including a string of '0' not covered by PHP's empty().
          *
-         * @param mixed $source
+         * @param mixed       $source
          * @param bool|string $key
          *
          * @return bool
@@ -14497,10 +14896,10 @@ namespace Elementor {
         /**
          * Convert HTMLEntities to UTF-8 characters
          *
-         * @param $string
+         * @param string $html_string
          * @return string
          */
-        public static function urlencode_html_entities($string)
+        public static function urlencode_html_entities($html_string)
         {
         }
         /**
@@ -14528,8 +14927,8 @@ namespace Elementor {
          *
          * @since 3.1.0
          *
-         * @param $menu_slug
-         * @param $new_label
+         * @param string $menu_slug
+         * @param string $new_label
          * @access public
          */
         public static function change_submenu_first_item_label($menu_slug, $new_label)
@@ -14543,6 +14942,81 @@ namespace Elementor {
          * @return string
          */
         public static function validate_html_tag($tag)
+        {
+        }
+        /**
+         * Safe print a validated HTML tag.
+         *
+         * @param string $tag
+         */
+        public static function print_validated_html_tag($tag)
+        {
+        }
+        /**
+         * Print internal content (not user input) without escaping.
+         */
+        public static function print_unescaped_internal_string($internal_string)
+        {
+        }
+        /**
+         * Get recently edited posts query.
+         *
+         * Returns `WP_Query` of the recent edited posts.
+         * By default max posts ( $args['posts_per_page'] ) is 3.
+         *
+         * @param array $args
+         *
+         * @return \WP_Query
+         */
+        public static function get_recently_edited_posts_query($args = [])
+        {
+        }
+        public static function print_wp_kses_extended($text, array $tags)
+        {
+        }
+        public static function is_elementor_path($path)
+        {
+        }
+        /**
+         * @param string $file
+         * @param mixed  ...$args
+         * @return false|string
+         */
+        public static function file_get_contents($file, ...$args)
+        {
+        }
+        public static function get_super_global_value($super_global, $key)
+        {
+        }
+        /**
+         * Return specific object property value if exist from array of keys.
+         *
+         * @param array $base_array
+         * @param array $keys
+         * @return mixed|null
+         */
+        public static function get_array_value_by_keys($base_array, $keys)
+        {
+        }
+        public static function get_cached_callback($callback, $cache_key, $cache_time = 24 * HOUR_IN_SECONDS)
+        {
+        }
+        public static function is_sale_time(): bool
+        {
+        }
+        public static function safe_throw(string $message)
+        {
+        }
+        public static function has_invalid_post_permissions($post): bool
+        {
+        }
+        public static function is_custom_kit_applied()
+        {
+        }
+        public static function decode_string(string $encoded_string, ?string $fallback = '')
+        {
+        }
+        public static function encode_string(string $decoded_string): string
         {
         }
     }
@@ -14606,6 +15080,36 @@ namespace Elementor {
          * @return array Widget keywords.
          */
         public function get_keywords()
+        {
+        }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        /**
+         * Hide widget from panel.
+         *
+         * Hide the toggle widget from the panel if nested-accordion experiment is active.
+         *
+         * @since 3.15.0
+         * @return bool
+         */
+        public function show_in_panel(): bool
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
         {
         }
         /**
@@ -14702,6 +15206,25 @@ namespace Elementor {
          * @return array Widget keywords.
          */
         public function get_keywords()
+        {
+        }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
         {
         }
         /**
@@ -14807,6 +15330,12 @@ namespace Elementor {
         public function get_keywords()
         {
         }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
+        {
+        }
         /**
          * Register audio widget controls.
          *
@@ -14856,6 +15385,97 @@ namespace Elementor {
         {
         }
     }
+}
+namespace Elementor\Includes\Widgets\Traits {
+    trait Button_Trait
+    {
+        /**
+         * Get button sizes.
+         *
+         * Retrieve an array of button sizes for the button widget.
+         *
+         * @since 3.4.0
+         * @access public
+         * @static
+         *
+         * @return array An array containing button sizes.
+         */
+        public static function get_button_sizes()
+        {
+        }
+        /**
+         * @since 3.4.0
+         *
+         * @param array $args {
+         *     An array of values for the button adjustments.
+         *
+         *     @type array  $section_condition  Set of conditions to hide the controls.
+         *     @type string $button_text  Text contained in button.
+         *     @type string $text_control_label  Name for the label of the text control.
+         *     @type array $icon_exclude_inline_options  Set of icon types to exclude from icon controls.
+         * }
+         */
+        protected function register_button_content_controls($args = [])
+        {
+        }
+        /**
+         * @since 3.4.0
+         *
+         * @param array $args {
+         *     An array of values for the button adjustments.
+         *
+         *     @type array  $section_condition  Set of conditions to hide the controls.
+         *     @type string $alignment_default  Default position for the button.
+         *     @type string $alignment_control_prefix_class  Prefix class name for the button position control.
+         *     @type string $content_alignment_default  Default alignment for the button content.
+         * }
+         */
+        protected function register_button_style_controls($args = [])
+        {
+        }
+        /**
+         * Render button widget output on the frontend.
+         *
+         * Written in PHP and used to generate the final HTML.
+         *
+         * @param \Elementor\Widget_Base|null $instance
+         *
+         * @since  3.4.0
+         * @access protected
+         */
+        protected function render_button(?\Elementor\Widget_Base $instance = null)
+        {
+        }
+        /**
+         * Render button widget output in the editor.
+         *
+         * Written as a Backbone JavaScript template and used to generate the live preview.
+         *
+         * @since  3.4.0
+         * @access protected
+         */
+        protected function content_template()
+        {
+        }
+        /**
+         * Render button text.
+         *
+         * Render button widget text.
+         *
+         * @param \Elementor\Widget_Base|null $instance
+         *
+         * @since  3.4.0
+         * @access protected
+         */
+        protected function render_text(?\Elementor\Widget_Base $instance = null)
+        {
+        }
+        public function on_import($element)
+        {
+        }
+    }
+}
+namespace Elementor {
     /**
      * Elementor button widget.
      *
@@ -14866,6 +15486,7 @@ namespace Elementor {
      */
     class Widget_Button extends \Elementor\Widget_Base
     {
+        use \Elementor\Includes\Widgets\Traits\Button_Trait;
         /**
          * Get widget name.
          *
@@ -14920,28 +15541,25 @@ namespace Elementor {
         public function get_categories()
         {
         }
-        /**
-         * Get button sizes.
-         *
-         * Retrieve an array of button sizes for the button widget.
-         *
-         * @since 1.0.0
-         * @access public
-         * @static
-         *
-         * @return array An array containing button sizes.
-         */
-        public static function get_button_sizes()
+        protected function is_dynamic_content(): bool
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
         {
         }
         /**
-         * Register button widget controls.
+         * Get widget upsale data.
          *
-         * Adds different input fields to allow the user to change and customize the widget settings.
+         * Retrieve the widget promotion data.
          *
-         * @since 3.1.0
+         * @since 3.19.0
          * @access protected
+         *
+         * @return array Widget promotion data.
          */
+        protected function get_upsale_data()
+        {
+        }
         protected function register_controls()
         {
         }
@@ -14956,31 +15574,6 @@ namespace Elementor {
         protected function render()
         {
         }
-        /**
-         * Render button widget output in the editor.
-         *
-         * Written as a Backbone JavaScript template and used to generate the live preview.
-         *
-         * @since 2.9.0
-         * @access protected
-         */
-        protected function content_template()
-        {
-        }
-        /**
-         * Render button text.
-         *
-         * Render button widget text.
-         *
-         * @since 1.5.0
-         * @access protected
-         */
-        protected function render_text()
-        {
-        }
-        public function on_import($element)
-        {
-        }
     }
     /**
      * Elementor common widget.
@@ -14990,8 +15583,16 @@ namespace Elementor {
      *
      * @since 1.0.0
      */
-    class Widget_Common extends \Elementor\Widget_Base
+    class Widget_Common_Base extends \Elementor\Widget_Base
     {
+        const WRAPPER_SELECTOR = '{{WRAPPER}} .elementor-widget-container';
+        const WRAPPER_SELECTOR_CHILD = '{{WRAPPER}} > .elementor-widget-container';
+        const WRAPPER_SELECTOR_HOVER = '{{WRAPPER}}:hover .elementor-widget-container';
+        const WRAPPER_SELECTOR_HOVER_CHILD = '{{WRAPPER}}:hover > .elementor-widget-container';
+        const MASK_SELECTOR_DEFAULT = '{{WRAPPER}}:not( .elementor-widget-image ) .elementor-widget-container';
+        const MASK_SELECTOR_IMG = '{{WRAPPER}}.elementor-widget-image .elementor-widget-container img';
+        const TRANSFORM_SELECTOR_CLASS = ' > .elementor-widget-container';
+        const MARGIN = 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};';
         /**
          * Get widget name.
          *
@@ -15019,6 +15620,24 @@ namespace Elementor {
         {
         }
         /**
+         * Get Responsive Device Args
+         *
+         * Receives an array of device args, and duplicates it for each active breakpoint.
+         * Returns an array of device args.
+         *
+         * @since 3.4.7
+         * @deprecated 3.7.0 Not needed anymore because responsive conditioning in the Editor was fixed in v3.7.0.
+         * @access protected
+         *
+         * @param array $args arguments to duplicate per breakpoint.
+         * @param array $devices_to_exclude
+         *
+         * @return array responsive device args
+         */
+        protected function get_responsive_device_args(array $args, array $devices_to_exclude = [])
+        {
+        }
+        /**
          * Register common widget controls.
          *
          * Adds different input fields to allow the user to change and customize the widget settings.
@@ -15027,6 +15646,26 @@ namespace Elementor {
          * @access protected
          */
         protected function register_controls()
+        {
+        }
+    }
+    class Widget_Common_Optimized extends \Elementor\Widget_Common_Base
+    {
+        const WRAPPER_SELECTOR = '{{WRAPPER}}';
+        const WRAPPER_SELECTOR_CHILD = '{{WRAPPER}}';
+        const WRAPPER_SELECTOR_HOVER = '{{WRAPPER}}:hover';
+        const WRAPPER_SELECTOR_HOVER_CHILD = '{{WRAPPER}}:hover';
+        const MASK_SELECTOR_DEFAULT = '{{WRAPPER}}:not( .elementor-widget-image )';
+        const MASK_SELECTOR_IMG = '{{WRAPPER}}.elementor-widget-image img';
+        const TRANSFORM_SELECTOR_CLASS = '';
+        const MARGIN = 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} calc(var(--kit-widget-spacing, 0px) + {{BOTTOM}}{{UNIT}}) {{LEFT}}{{UNIT}};';
+        public function get_name()
+        {
+        }
+    }
+    class Widget_Common extends \Elementor\Widget_Common_Base
+    {
+        public function get_name()
         {
         }
     }
@@ -15102,6 +15741,25 @@ namespace Elementor {
          * @return array Widget keywords.
          */
         public function get_keywords()
+        {
+        }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
         {
         }
         /**
@@ -15215,16 +15873,23 @@ namespace Elementor {
         public function get_keywords()
         {
         }
-        private static function get_additional_styles()
+        protected function is_dynamic_content(): bool
         {
         }
-        private function get_separator_styles()
+        public function has_widget_inner_wrapper(): bool
         {
         }
-        private function filter_styles_by($array, $key, $value)
-        {
-        }
-        private function get_options_by_groups($styles, $group = false)
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
         {
         }
         /**
@@ -15236,19 +15901,6 @@ namespace Elementor {
          * @access protected
          */
         protected function register_controls()
-        {
-        }
-        /**
-         * Build SVG
-         *
-         * Build SVG element markup based on the widgets settings.
-         *
-         * @return string - An SVG element.
-         *
-         * @since  2.7.0
-         * @access private
-         */
-        private function build_svg()
         {
         }
         public function svg_to_data_uri($svg)
@@ -15342,6 +15994,25 @@ namespace Elementor {
         public function get_keywords()
         {
         }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
+        {
+        }
         /**
          * Register google maps widget controls.
          *
@@ -15383,7 +16054,7 @@ namespace Elementor {
      *
      * @since 1.0.0
      */
-    class Widget_Heading extends \Elementor\Widget_Base
+    class Widget_Heading extends \Elementor\Widget_Base implements \Elementor\Modules\ContentSanitizer\Interfaces\Sanitizable
     {
         /**
          * Get widget name.
@@ -15452,6 +16123,47 @@ namespace Elementor {
         public function get_keywords()
         {
         }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
+        {
+        }
+        /**
+         * Remove data attributes from the html.
+         *
+         * @param string $content Heading title.
+         * @return string
+         */
+        public function sanitize($content): string
+        {
+        }
+        /**
+         * Get widget upsale data.
+         *
+         * Retrieve the widget promotion data.
+         *
+         * @since 3.18.0
+         * @access protected
+         *
+         * @return array Widget promotion data.
+         */
+        protected function get_upsale_data()
+        {
+        }
         /**
          * Register heading widget controls.
          *
@@ -15472,6 +16184,9 @@ namespace Elementor {
          * @access protected
          */
         protected function render()
+        {
+        }
+        public function maybe_add_ally_heading_hint()
         {
         }
         /**
@@ -15545,6 +16260,15 @@ namespace Elementor {
          * @return array Widget keywords.
          */
         public function get_keywords()
+        {
+        }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        public function show_in_panel()
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
         {
         }
         /**
@@ -15640,6 +16364,25 @@ namespace Elementor {
          * @return array Widget keywords.
          */
         public function get_keywords()
+        {
+        }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
         {
         }
         /**
@@ -15738,6 +16481,25 @@ namespace Elementor {
          * @return array Widget keywords.
          */
         public function get_keywords()
+        {
+        }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
         {
         }
         /**
@@ -15840,6 +16602,9 @@ namespace Elementor {
         public function get_categories()
         {
         }
+        public function has_widget_inner_wrapper(): bool
+        {
+        }
         /**
          * Get widget keywords.
          *
@@ -15851,6 +16616,9 @@ namespace Elementor {
          * @return array Widget keywords.
          */
         public function get_keywords()
+        {
+        }
+        protected function is_dynamic_content(): bool
         {
         }
         /**
@@ -15946,6 +16714,25 @@ namespace Elementor {
          * @return array Widget keywords.
          */
         public function get_keywords()
+        {
+        }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
         {
         }
         /**
@@ -16044,6 +16831,51 @@ namespace Elementor {
         public function get_keywords()
         {
         }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        /**
+         * Get script dependencies.
+         *
+         * Retrieve the list of script dependencies the widget requires.
+         *
+         * @since 3.27.0
+         * @access public
+         *
+         * @return array Widget script dependencies.
+         */
+        public function get_script_depends(): array
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
+        {
+        }
+        /**
+         * Get widget upsale data.
+         *
+         * Retrieve the widget promotion data.
+         *
+         * @since 3.18.0
+         * @access protected
+         *
+         * @return array Widget promotion data.
+         */
+        protected function get_upsale_data()
+        {
+        }
         /**
          * Register image carousel widget controls.
          *
@@ -16064,33 +16896,6 @@ namespace Elementor {
          * @access protected
          */
         protected function render()
-        {
-        }
-        /**
-         * Retrieve image carousel link URL.
-         *
-         * @since 1.0.0
-         * @access private
-         *
-         * @param array $attachment
-         * @param object $instance
-         *
-         * @return array|string|false An array/string containing the attachment URL, or false if no link.
-         */
-        private function get_link_url($attachment, $instance)
-        {
-        }
-        /**
-         * Retrieve image carousel caption.
-         *
-         * @since 1.2.0
-         * @access private
-         *
-         * @param array $attachment
-         *
-         * @return string The caption of the image.
-         */
-        private function get_image_caption($attachment)
         {
         }
     }
@@ -16153,6 +16958,38 @@ namespace Elementor {
          * @return array Widget keywords.
          */
         public function get_keywords()
+        {
+        }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        /**
+         * Get widget upsale data.
+         *
+         * Retrieve the widget promotion data.
+         *
+         * @since 3.18.0
+         * @access protected
+         *
+         * @return array Widget promotion data.
+         */
+        protected function get_upsale_data()
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
         {
         }
         /**
@@ -16254,6 +17091,25 @@ namespace Elementor {
         public function get_keywords()
         {
         }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
+        {
+        }
         /**
          * Register image widget controls.
          *
@@ -16263,31 +17119,6 @@ namespace Elementor {
          * @access protected
          */
         protected function register_controls()
-        {
-        }
-        /**
-         * Check if the current widget has caption
-         *
-         * @access private
-         * @since 2.3.0
-         *
-         * @param array $settings
-         *
-         * @return boolean
-         */
-        private function has_caption($settings)
-        {
-        }
-        /**
-         * Get the caption for current widget.
-         *
-         * @access private
-         * @since 2.3.0
-         * @param $settings
-         *
-         * @return string
-         */
-        private function get_caption($settings)
         {
         }
         /**
@@ -16315,14 +17146,63 @@ namespace Elementor {
         /**
          * Retrieve image widget link URL.
          *
-         * @since 1.0.0
-         * @access private
+         * @since 3.11.0
+         * @access protected
          *
          * @param array $settings
          *
          * @return array|string|false An array/string containing the link URL, or false if no link.
          */
-        private function get_link_url($settings)
+        protected function get_link_url($settings)
+        {
+        }
+    }
+    /**
+     * Elementor Inner Section widget.
+     *
+     * Elementor widget that creates nested columns within a section.
+     *
+     * @since 3.5.0
+     */
+    class Widget_Inner_Section extends \Elementor\Widget_Base
+    {
+        /**
+         * @inheritDoc
+         */
+        public static function get_type()
+        {
+        }
+        /**
+         * @inheritDoc
+         */
+        public function get_name()
+        {
+        }
+        /**
+         * @inheritDoc
+         */
+        public function get_title()
+        {
+        }
+        /**
+         * @inheritDoc
+         */
+        public function get_icon()
+        {
+        }
+        /**
+         * @inheritDoc
+         */
+        public function get_categories()
+        {
+        }
+        /**
+         * @inheritDoc
+         */
+        public function get_keywords()
+        {
+        }
+        protected function is_dynamic_content(): bool
         {
         }
     }
@@ -16388,6 +17268,25 @@ namespace Elementor {
         public function get_keywords()
         {
         }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
+        {
+        }
         /**
          * Register menu anchor widget controls.
          *
@@ -16419,6 +17318,9 @@ namespace Elementor {
          * @access protected
          */
         protected function content_template()
+        {
+        }
+        protected function on_save(array $settings)
         {
         }
     }
@@ -16483,6 +17385,25 @@ namespace Elementor {
         public function get_keywords()
         {
         }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
+        {
+        }
         /**
          * Register progress widget controls.
          *
@@ -16519,10 +17440,56 @@ namespace Elementor {
         }
     }
     /**
+     * Elementor (new) rating widget.
+     *
+     * @since 3.17.0
+     */
+    class Widget_Rating extends \Elementor\Widget_Base
+    {
+        public function get_name()
+        {
+        }
+        public function get_title()
+        {
+        }
+        public function get_icon()
+        {
+        }
+        public function get_keywords()
+        {
+        }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        public function get_style_depends(): array
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
+        {
+        }
+        protected function register_controls()
+        {
+        }
+        protected function get_rating_value(): float
+        {
+        }
+        protected function get_rating_scale(): int
+        {
+        }
+        protected function get_icon_marked_width($icon_index): string
+        {
+        }
+        protected function get_icon_markup(): string
+        {
+        }
+        protected function render()
+        {
+        }
+    }
+    /**
      * Elementor HTML widget.
      *
      * Elementor widget that insert a custom HTML code into the page.
-     *
      */
     class Widget_Read_More extends \Elementor\Widget_Base
     {
@@ -16576,6 +17543,12 @@ namespace Elementor {
          * @return array Widget keywords.
          */
         public function get_keywords()
+        {
+        }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
         {
         }
         /**
@@ -16685,6 +17658,9 @@ namespace Elementor {
         public function is_reload_preview_required()
         {
         }
+        public function has_widget_inner_wrapper(): bool
+        {
+        }
         /**
          * Register shortcode widget controls.
          *
@@ -16791,6 +17767,9 @@ namespace Elementor {
         public function get_keywords()
         {
         }
+        public function has_widget_inner_wrapper(): bool
+        {
+        }
         /**
          * Register sidebar widget controls.
          *
@@ -16895,6 +17874,25 @@ namespace Elementor {
          * @return array Widget keywords.
          */
         public function get_keywords()
+        {
+        }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
         {
         }
         /**
@@ -17007,6 +18005,25 @@ namespace Elementor {
         public function get_keywords()
         {
         }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
+        {
+        }
         /**
          * Register spacer widget controls.
          *
@@ -17100,6 +18117,36 @@ namespace Elementor {
          * @return array Widget keywords.
          */
         public function get_keywords()
+        {
+        }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        /**
+         * Hide widget from panel.
+         *
+         * Hide the star rating widget from the panel.
+         *
+         * @since 3.17.0
+         * @return bool
+         */
+        public function show_in_panel(): bool
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
         {
         }
         /**
@@ -17210,6 +18257,28 @@ namespace Elementor {
         public function get_keywords()
         {
         }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        public function show_in_panel(): bool
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
+        {
+        }
         /**
          * Register tabs widget controls.
          *
@@ -17303,6 +18372,38 @@ namespace Elementor {
          * @return array Widget keywords.
          */
         public function get_keywords()
+        {
+        }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
+        {
+        }
+        /**
+         * Get widget upsale data.
+         *
+         * Retrieve the widget promotion data.
+         *
+         * @since 3.18.0
+         * @access protected
+         *
+         * @return array Widget promotion data.
+         */
+        protected function get_upsale_data()
         {
         }
         /**
@@ -17420,6 +18521,28 @@ namespace Elementor {
         {
         }
         /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * The 'widget-text-editor' style is required only when the drop cap is used.
+         * Therefor, style should not be loaded on the widget level, rather only on
+         * control level when the drop cap is active.
+         *
+         * Only in the Editor, these style should be loaded on the widget level.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
+        {
+        }
+        /**
          * Register text editor widget controls.
          *
          * Adds different input fields to allow the user to change and customize the widget settings.
@@ -17524,6 +18647,36 @@ namespace Elementor {
          * @return array Widget keywords.
          */
         public function get_keywords()
+        {
+        }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        /**
+         * Hide widget from panel.
+         *
+         * Hide the toggle widget from the panel if nested-accordion experiment is active.
+         *
+         * @since 3.15.0
+         * @return bool
+         */
+        public function show_in_panel(): bool
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
         {
         }
         /**
@@ -17636,6 +18789,38 @@ namespace Elementor {
         public function get_keywords()
         {
         }
+        protected function is_dynamic_content(): bool
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.24.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        public function has_widget_inner_wrapper(): bool
+        {
+        }
+        /**
+         * Register video widget controls.
+         *
+         * Adds different input fields to allow the user to change and customize the widget settings.
+         *
+         * @since 3.19.0
+         * @access protected
+         *
+         * @return array Widget promotion data.
+         */
+        protected function get_upsale_data()
+        {
+        }
         /**
          * Register video widget controls.
          *
@@ -17645,6 +18830,9 @@ namespace Elementor {
          * @access protected
          */
         protected function register_controls()
+        {
+        }
+        public function print_a11y_text($image_overlay)
         {
         }
         /**
@@ -17661,7 +18849,7 @@ namespace Elementor {
         /**
          * Render video widget as plain content.
          *
-         * Override the default behavior, by printing the video URL insted of rendering it.
+         * Override the default behavior, by printing the video URL instead of rendering it.
          *
          * @since 1.4.5
          * @access public
@@ -17695,38 +18883,6 @@ namespace Elementor {
         protected function has_image_overlay()
         {
         }
-        /**
-         * @since 2.1.0
-         * @access private
-         */
-        private function get_embed_options()
-        {
-        }
-        /**
-         * @since 2.1.0
-         * @access private
-         */
-        private function get_hosted_params()
-        {
-        }
-        /**
-         * @param bool $from_media
-         *
-         * @return string
-         * @since 2.1.0
-         * @access private
-         */
-        private function get_hosted_video_url()
-        {
-        }
-        /**
-         *
-         * @since 2.1.0
-         * @access private
-         */
-        private function render_hosted_video()
-        {
-        }
     }
     /**
      * Elementor WordPress widget.
@@ -17737,37 +18893,13 @@ namespace Elementor {
      */
     class Widget_WordPress extends \Elementor\Widget_Base
     {
-        /**
-         * WordPress widget name.
-         *
-         * @access private
-         *
-         * @var string
-         */
-        private $_widget_name = null;
-        /**
-         * WordPress widget instance.
-         *
-         * @access private
-         *
-         * @var \WP_Widget
-         */
-        private $_widget_instance = null;
-        /**
-         * Whether the widget is a Pojo widget or not.
-         *
-         * @since 2.0.0
-         * @access private
-         *
-         * @return bool
-         */
-        private function is_pojo_widget()
+        public function hide_on_search()
         {
         }
         /**
          * Get widget name.
          *
-         * Retrieve WordPress/Pojo widget name.
+         * Retrieve WordPress widget name.
          *
          * @since 1.0.0
          * @access public
@@ -17780,7 +18912,7 @@ namespace Elementor {
         /**
          * Get widget title.
          *
-         * Retrieve WordPress/Pojo widget title.
+         * Retrieve WordPress widget title.
          *
          * @since 1.0.0
          * @access public
@@ -17793,14 +18925,14 @@ namespace Elementor {
         /**
          * Get widget categories.
          *
-         * Retrieve the list of categories the WordPress/Pojo widget belongs to.
+         * Retrieve the list of categories the WordPress widget belongs to.
          *
          * Used to determine where to display the widget in the editor.
          *
          * @since 1.0.0
          * @access public
          *
-         * @return array Widget categories. Returns either a WordPress category or Pojo category.
+         * @return array Widget categories. Returns either a WordPress category.
          */
         public function get_categories()
         {
@@ -17808,12 +18940,12 @@ namespace Elementor {
         /**
          * Get widget icon.
          *
-         * Retrieve WordPress/Pojo widget icon.
+         * Retrieve WordPress widget icon.
          *
          * @since 1.0.0
          * @access public
          *
-         * @return string Widget icon. Returns either a WordPress icon or Pojo icon.
+         * @return string Widget icon. Returns either a WordPress icon.
          */
         public function get_icon()
         {
@@ -17829,6 +18961,32 @@ namespace Elementor {
          * @return array Widget keywords.
          */
         public function get_keywords()
+        {
+        }
+        /**
+         * Get style dependencies.
+         *
+         * Retrieve the list of style dependencies the widget requires.
+         *
+         * @since 3.26.0
+         * @access public
+         *
+         * @return array Widget style dependencies.
+         */
+        public function get_style_depends(): array
+        {
+        }
+        /**
+         * Get script dependencies.
+         *
+         * Retrieve the list of script dependencies the widget requires.
+         *
+         * @since 3.27.0
+         * @access public
+         *
+         * @return array Widget script dependencies.
+         */
+        public function get_script_depends(): array
         {
         }
         public function get_help_url()
@@ -17848,7 +19006,7 @@ namespace Elementor {
         {
         }
         /**
-         * Retrieve WordPress/Pojo widget form.
+         * Retrieve WordPress widget form.
          *
          * Returns the WordPress widget form, to be used in Elementor.
          *
@@ -17861,7 +19019,7 @@ namespace Elementor {
         {
         }
         /**
-         * Retrieve WordPress/Pojo widget instance.
+         * Retrieve WordPress widget instance.
          *
          * Returns an instance of WordPress widget, to be used in Elementor.
          *
@@ -17874,7 +19032,7 @@ namespace Elementor {
         {
         }
         /**
-         * Retrieve WordPress/Pojo widget parsed settings.
+         * Retrieve WordPress widget parsed settings.
          *
          * Returns the WordPress widget settings, to be used in Elementor.
          *
@@ -17887,7 +19045,7 @@ namespace Elementor {
         {
         }
         /**
-         * Register WordPress/Pojo widget controls.
+         * Register WordPress widget controls.
          *
          * Adds different input fields to allow the user to change and customize the widget settings.
          *
@@ -17898,7 +19056,7 @@ namespace Elementor {
         {
         }
         /**
-         * Render WordPress/Pojo widget output on the frontend.
+         * Render WordPress widget output on the frontend.
          *
          * Written in PHP and used to generate the final HTML.
          *
@@ -17909,7 +19067,7 @@ namespace Elementor {
         {
         }
         /**
-         * Render WordPress/Pojo widget output in the editor.
+         * Render WordPress widget output in the editor.
          *
          * Written as a Backbone JavaScript template and used to generate the live preview.
          *
@@ -17920,7 +19078,7 @@ namespace Elementor {
         {
         }
         /**
-         * WordPress/Pojo widget constructor.
+         * WordPress widget constructor.
          *
          * Used to run WordPress widget constructor.
          *
@@ -17934,7 +19092,7 @@ namespace Elementor {
         {
         }
         /**
-         * Render WordPress/Pojo widget as plain content.
+         * Render WordPress widget as plain content.
          *
          * Override the default render behavior, don't render widget content.
          *
@@ -17961,7 +19119,13 @@ namespace Elementor {
      */
     $types = null;
 }
+namespace Elementor {
+    function echo_select_your_structure_title()
+    {
+    }
+}
 namespace {
+    \define('BFITHUMB_UPLOAD_DIR', 'elementor/thumbs');
     function bfi_thumb($url, $params = array(), $single = \true)
     {
     }
